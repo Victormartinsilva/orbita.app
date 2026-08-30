@@ -202,9 +202,18 @@ td.num{font-family:var(--ob-font-data);font-variant-numeric:tabular-nums;white-s
 
 @media (max-width:860px){
   .console-body{grid-template-columns:1fr!important}
-  .side{border-right:0;border-bottom:1px solid var(--ob-line);flex-direction:row;flex-wrap:wrap;padding:8px}
+  /* Flexbox com wrap deixava os 5 itens (2 deles "ricos", com badge+sparkline) quebrando em
+     linhas desiguais — vira uma tira de abas horizontal, com rolagem, em vez disso. */
+  .side{border-right:0;border-bottom:1px solid var(--ob-line);flex-direction:row;flex-wrap:nowrap;
+        overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px;gap:4px}
   .side-toggle{display:none}
-  .nav-item{width:auto;flex:1 1 auto;justify-content:center}
+  .nav-item{width:auto;flex:none;justify-content:center;white-space:nowrap}
+  .nav-item[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--ob-accent)}
+  /* itens ricos (Aprovações/Auditoria) viram uma aba simples — badge visível, sem sparkline,
+     que não cabe (nem faz sentido) numa aba estreita */
+  .nav-item-rich{flex-direction:row;align-items:center;padding:9px 14px}
+  .nav-row{width:auto}
+  .nav-spark{display:none}
   .form-guardrail{grid-template-columns:1fr}
   .topbar-right .client-chip span:last-child{display:none}
   .chip-metric{display:none}
