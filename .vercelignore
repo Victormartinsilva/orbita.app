@@ -1,0 +1,5 @@
+.venv/
+tests/
+data/
+*.pdf
+.claude/scheduled_tasks.lock

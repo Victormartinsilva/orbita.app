@@ -1,0 +1,31 @@
+# Governança do Kernel — válida para TODOS os clientes (invariante, ver docs/08-expansao-multicliente.md).
+# Números de teto de gasto NÃO ficam aqui — isso é dado do Client Pack de cada cliente
+# (ver client_packs/<cliente>/metas.yaml). Aqui só vive o que é regra do sistema, não do negócio.
+#
+# Referência normativa: docs/04-kpis-e-seguranca.md, seção 2 (3 níveis de aprovação por ação).
+
+niveis_por_tipo_acao:
+  # ---- Automático: sem aprovação humana prévia ----
+  gerar_analise: automatico
+  gerar_relatorio: automatico
+  gerar_recomendacao: automatico
+  gerar_copy: automatico
+  elaborar_estrategia: automatico
+  extrair_metricas: automatico
+  validar_criativo: automatico
+
+  # ---- Aprovação: revisão humana antes de executar ----
+  criar_campanha: aprovacao
+  editar_orcamento: aprovacao
+  alterar_segmentacao: aprovacao
+  mudanca_estrategica: aprovacao
+
+  # ---- Obrigatório aprovar: nunca automático, em nenhuma fase do projeto ----
+  aumento_investimento_grande: obrigatorio_aprovar
+  exclusao: obrigatorio_aprovar
+  acao_alto_impacto_financeiro: obrigatorio_aprovar
+
+# Trava de velocidade: mesmo ações "automáticas" param de se auto-executar depois
+# deste número de mudanças no mesmo dia, e passam a exigir revisão humana.
+# Ver docs/04-kpis-e-seguranca.md, seção 4 (Governança).
+limite_mudancas_automaticas_por_dia: 20

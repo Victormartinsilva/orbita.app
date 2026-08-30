@@ -1,0 +1,29 @@
+# Client Pack — identidade do cliente (docs/08-expansao-multicliente.md).
+# O que muda por cliente vive AQUI como dado, não como texto embutido no prompt dos agentes.
+#
+# CORREÇÃO (2026-08-30): campos abaixo estavam errados. O briefing original do cliente
+# (Projeto_Marketing_AI_DroneExperience.pdf) foi interpretado como se a Drone Experience
+# vendesse passeios/experiências de voo com drone para o consumidor final (B2C, turismo).
+# O mapeamento real do Instagram @droneexperience.marketing (ver conhecimento-instagram.md,
+# nesta mesma pasta) mostra que a Drone Experience é uma AGÊNCIA de marketing audiovisual
+# multi-nicho (B2B): produz conteúdo (drone, Reels, IA) e gerencia Meta Ads PARA outros
+# negócios (hotéis, restaurantes, academias, pet shops, imobiliárias, etc.), não vende
+# passeios de drone diretamente a turistas. Isso muda quem é o público das campanhas de
+# marketing da própria Drone Experience — ver `icp` abaixo.
+#
+# Ainda pendente de confirmação direta com o cliente (não veio do Instagram): teto de gasto
+# real, metas de CPL/ROAS (ver metas.yaml, ainda ilustrativas).
+
+cliente_id: drone-experience
+nome: "Drone Experience | Marketing Audiovisual"
+nicho: "agência de marketing audiovisual (captação aérea com drone, produção de Reels, edição com apoio de IA, gestão de social media e Meta Ads) atendendo múltiplos nichos B2B"
+oferta_principal: "produção de conteúdo audiovisual (drone + Reels + IA) e gestão de tráfego pago (Meta Ads) para outros negócios — não é venda direta de passeios de drone ao consumidor final"
+
+praca: "base em Guarulhos / Zona Leste de São Paulo; atuação declarada em todo o Brasil, com presença recorrente no litoral norte de SP (Ubatuba, São Sebastião)"
+icp: "donos/gestores de pequenos e médios negócios locais multi-segmento — hotéis-fazenda, restaurantes/bares, academias, pet shops, imobiliárias, barbearias, espaços de eventos, construtoras. Ver conhecimento-instagram.md, seção 3, para a lista completa de nichos e 27 clientes reais já identificados."
+
+vocabulario:
+  evento_de_conversao: "orçamento solicitado / contrato fechado com um novo cliente-anunciante (a Drone Experience é a agência prestadora do serviço, não a vendedora final da experiência de drone)"
+  tom_de_voz: "próximo, entusiasmado, comercial mas não robótico; emojis com moderação; frases curtas de impacto; sempre fecha com CTA comercial claro. Ver conhecimento-instagram.md, seções 4 e 9, para exemplos reais de copy."
+
+fonte: "client_packs/drone-experience/conhecimento-instagram.md — mapeamento manual do Instagram @droneexperience.marketing em 30/08/2026"

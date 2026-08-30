@@ -1,0 +1,14 @@
+# Client Pack — metas e tetos financeiros da Drone Experience (docs/08-expansao-multicliente.md).
+#
+# ATENÇÃO: valores abaixo são ILUSTRATIVOS, herdados do exemplo do briefing original
+# (docs/01-estudo-viabilidade.md, seção 4 — Meta Ads R$1.800 + Google Ads R$900 + Testes R$300
+# = R$3.000/mês). Este arquivo é o que o módulo `governance/` usa de verdade para bloquear
+# ações que estourem o teto — SUBSTITUA pelos números reais definidos com o cliente antes
+# de operar com dinheiro de verdade (ver docs/06-checklist-teste-fase1-fase2.md, Bloco 3).
+
+teto_gasto_diario: 100.00
+teto_gasto_mensal: 3000.00
+moeda: BRL
+
+cpl_maximo_aceitavel: 16.04
+roas_minimo: 3.0

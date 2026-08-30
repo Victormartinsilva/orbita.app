@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitetura do Projeto — Órbita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--ob-bg);color:var(--ob-text);font-family:var(--ob-font-body);
+     font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--ob-font-display);margin:0;letter-spacing:-.015em}
+p{margin:0}
+a{color:var(--ob-accent-strong)}
+.mono{font-family:var(--ob-font-data);font-variant-numeric:tabular-nums}
+.muted{color:var(--ob-text-2)}
+.wrap{max-width:980px;margin:0 auto;padding:56px 24px 90px}
+:focus-visible{outline:2px solid var(--ob-accent);outline-offset:2px;border-radius:3px}
+
+header.hero{margin-bottom:40px}
+.eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ob-text-3);font-weight:600}
+.hero h1{font-size:clamp(1.8rem,4vw,2.5rem);margin-top:10px;max-width:22ch}
+.hero .lede{margin-top:16px;max-width:68ch;color:var(--ob-text-2);font-size:15.5px}
+
+nav.sumario{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--ob-line)}
+nav.sumario a{font-size:12.5px;font-weight:600;color:var(--ob-text-2);text-decoration:none;
+              border:1px solid var(--ob-line);border-radius:999px;padding:6px 13px;background:var(--ob-surface)}
+nav.sumario a:hover{color:var(--ob-text);border-color:var(--ob-line-strong)}
+
+section{margin-top:56px}
+section > h2{font-size:1.4rem;margin-bottom:8px}
+section > .intro{color:var(--ob-text-2);font-size:14px;max-width:70ch;margin-bottom:26px}
+
+/* ---- diagrama em camadas ---- */
+.camadas{display:flex;flex-direction:column;gap:0}
+.camada{border:1px solid var(--ob-line);border-radius:var(--ob-radius-lg);padding:20px 22px;
+        background:var(--ob-surface)}
+.camada-label{display:flex;align-items:center;gap:8px;font-family:var(--ob-font-data);font-size:11px;
+             text-transform:uppercase;letter-spacing:.08em;color:var(--layer-color);font-weight:700;
+             margin-bottom:14px}
+.camada-label i{width:8px;height:8px;border-radius:50%;background:var(--layer-color);display:inline-block}
+.nodes{display:flex;flex-wrap:wrap;gap:10px}
+.node{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ob-line);border-radius:8px;
+      padding:10px 12px;background:var(--ob-surface-2);min-width:210px;flex:1 1 210px}
+.node i{font-style:normal;font-family:var(--ob-font-data);font-size:9px;font-weight:700;
+        background:var(--layer-color);color:var(--ob-surface);border-radius:4px;padding:3px 6px;
+        flex:none;line-height:1.4;white-space:nowrap}
+.node b{display:block;font-size:12.5px;font-family:var(--ob-font-data);font-weight:600}
+.node span{display:block;font-size:12px;color:var(--ob-text-2);margin-top:3px;line-height:1.45}
+.connector{display:flex;justify-content:center;color:var(--ob-text-3);font-size:15px;padding:6px 0}
+
+/* ---- pasta por pasta ---- */
+.pasta{border:1px solid var(--ob-line);border-radius:var(--ob-radius-md);padding:20px 22px;
+       background:var(--ob-surface);margin-bottom:14px}
+.pasta-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pasta-head h3{font-size:15.5px}
+.pasta-head .caminho{font-family:var(--ob-font-data);font-size:12px;color:var(--ob-text-3)}
+.pasta p{font-size:13.5px;color:var(--ob-text-2);margin:8px 0}
+.conecta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.conecta-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ob-text-3);
+             font-weight:600;width:100%;margin-bottom:2px}
+.conecta span{font-family:var(--ob-font-data);font-size:11px;background:var(--ob-surface-2);
+              border:1px solid var(--ob-line);border-radius:5px;padding:3px 9px;color:var(--ob-text-2)}
+
+/* ---- fluxo passo a passo ---- */
+.fluxo{border:1px solid var(--ob-line);border-radius:var(--ob-radius-lg);background:var(--ob-surface);
+       padding:6px 22px}
+.passo{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--ob-line)}
+.passo:last-child{border-bottom:0}
+.passo .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ob-accent-soft);
+          color:var(--ob-accent-strong);display:grid;place-items:center;font-family:var(--ob-font-data);
+          font-size:12px;font-weight:700}
+.passo .t{padding-top:2px}
+.passo .t b{font-family:var(--ob-font-data);font-size:13px}
+.passo .t p{font-size:13.5px;color:var(--ob-text-2);margin-top:4px}
+
+/* ---- estado atual (callout) ---- */
+.callout{border:1px solid var(--ob-line);border-left:3px solid var(--ob-accent);border-radius:var(--ob-radius-md);
+         background:var(--ob-surface-2);padding:18px 20px}
+.callout b{font-family:var(--ob-font-display);display:block;margin-bottom:6px}
+
+footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--ob-line);color:var(--ob-text-3);font-size:12.5px}
+
+@media (max-width:640px){
+  .node{min-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">Conselho · base de conhecimento</p>
+  <h1>Como este projeto é feito — arquitetura e engenharia</h1>
+  <p class="lede">Mapa de todo o repositório do Marketing AI DroneExperience.marketing: o que cada
+  pasta é, para que serve, e como uma se conecta com a outra. Pensado para orientar tanto uma
+  pessoa nova quanto um dos agentes do Conselho ao lerem o projeto pela primeira vez — complementa
+  (não substitui) <a href="00-indice.md">00-indice.md</a> e os documentos completos em
+  <span class="mono">docs/</span>.</p>
+
+  <nav class="sumario" aria-label="Navegação rápida">
+    <a href="#camadas">Diagrama em camadas</a>
+    <a href="#pastas">Pasta por pasta</a>
+    <a href="#fluxo-guardrail">Fluxo: guardrail real</a>
+    <a href="#fluxo-chat">Fluxo: Órbita Chat</a>
+    <a href="#estado-atual">Estado atual</a>
+  </nav>
+</header>
+
+<section id="camadas">
+  <h2>Diagrama em camadas</h2>
+  <p class="intro">Leia de cima para baixo: é a ordem em que o projeto foi construído, e também a
+  ordem de dependência — cada camada se apoia na anterior. A última camada (Conhecimento vivo) é
+  onde este próprio arquivo mora, e é a única que resume todas as outras.</p>
+
+  <div class="camadas">
+    <div class="camada" style="--layer-color:var(--ob-text-3)">
+      <div class="camada-label"><i></i>Camada 0 · Origem</div>
+      <div class="nodes">
+        <div class="node"><i>PDF</i><div><b>Projeto_Marketing_AI_DroneExperience.pdf</b>
+        <span>Briefing original do cliente — a equipe de agentes, o VIDEO SCORE, os 3 níveis de aprovação</span></div></div>
+        <div class="node"><i>PDF</i><div><b>Proposta_Automacao_Meta_Ads_Claude.pdf</b>
+        <span>Viabilidade técnica/comercial da automação Meta Ads com Claude</span></div></div>
+      </div>
+    </div>
+    <div class="connector" aria-hidden="true">↓ vira especificação ↓</div>
+
+    <div class="camada" style="--layer-color:var(--ob-series-2)">
+      <div class="camada-label"><i></i>Camada 1 · Especificação</div>
+      <div class="nodes">
+        <div class="node"><i>MD</i><div><b>docs/</b><span>8 documentos: viabilidade, arquitetura, roadmap, governança, conexão de API, checklist, design, expansão</span></div></div>
+        <div class="node"><i>MD</i><div><b>prompts/</b><span>Prompt mestre + protocolos compartilhados pelos agentes</span></div></div>
+        <div class="node"><i>MD</i><div><b>templates/</b><span>Fichas operacionais: video score, dashboard, orçamento, log de contas</span></div></div>
+        <div class="node"><i>MD</i><div><b>CLAUDE.md</b><span>Índice geral — por onde começar a ler o projeto</span></div></div>
+      </div>
+    </div>
+    <div class="connector" aria-hidden="true">↓ define os agentes ↓</div>
+
+    <div class="camada" style="--layer-color:var(--ob-series-3)">
+      <div class="camada-label"><i></i>Camada 2 · Agentes (Claude Code)</div>
+      <div class="nodes">
+        <div class="node"><i>×6</i><div><b>.claude/agents/ — marketing</b><span>analista, gerente, diretor-cmo, video-analyzer, meta-ads, google-ads</span></div></div>
+        <div class="node"><i>×6</i><div><b>.claude/agents/ — conselho</b><span>contrario, primeiros-principios, expansionista, outsider, executor, presidente</span></div></div>
+      </div>
+    </div>
+    <div class="connector" aria-hidden="true">↓ regras viram código ↓</div>
+
+    <div class="camada" style="--layer-color:var(--ob-series-4)">
+      <div class="camada-label"><i></i>Camada 3 · Código real (Python)</div>
+      <div class="nodes">
+        <div class="node"><i>PY</i><div><b>governance/</b><span>Guardrail testado: decide permitida/pendente/bloqueada de verdade</span></div></div>
+        <div class="node"><i>YML</i><div><b>client_packs/</b><span>Dado do cliente (tetos, identidade) — não é texto solto em prompt</span></div></div>
+        <div class="node"><i>YML</i><div><b>config/</b><span>Regras do Kernel + molde de credenciais (.env.example)</span></div></div>
+        <div class="node"><i>PY</i><div><b>tests/</b><span>12 testes automatizados do governance/</span></div></div>
+      </div>
+    </div>
+    <div class="connector" aria-hidden="true">↓ vira aplicação ↓</div>
+
+    <div class="camada" style="--layer-color:var(--ob-series-1)">
+      <div class="camada-label"><i></i>Camada 4 · Aplicação real</div>
+      <div class="nodes">
+        <div class="node"><i>APP</i><div><b>app/</b><span>FastAPI + frontend estático — o console Órbita rodando de verdade</span></div></div>
+        <div class="node"><i>UI</i><div><b>design/</b><span>Tokens + protótipo navegável — a fonte única de estilo</span></div></div>
+      </div>
+    </div>
+    <div class="connector" aria-hidden="true">↓ tudo isso é resumido em ↓</div>
+
+    <div class="camada" style="--layer-color:var(--ob-accent)">
+      <div class="camada-label"><i></i>Camada 5 · Conhecimento vivo — você está aqui</div>
+      <div class="nodes">
+        <div class="node"><i>KB</i><div><b>conselho/</b><span>Este arquivo mora aqui. Resume todas as camadas acima para os 6 agentes do Conselho e para o Órbita Chat responderem perguntas</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pastas">
+  <h2>Pasta por pasta</h2>
+  <p class="intro">O que cada diretório do repositório é, sua função, e com quais outros diretórios
+  ele realmente troca informação (não é uma lista exaustiva de toda menção — só as conexões que
+  importam para entender o sistema).</p>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>docs/</h3><span class="caminho">8 arquivos .md</span></div>
+    <p>Documentação normativa do projeto: viabilidade, arquitetura da equipe, roadmap de 8 fases,
+    KPIs e governança, conexão de API, checklist de teste, design system e expansão multicliente.
+    É a fonte de verdade que tudo o mais implementa.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>.claude/agents/ (implementa docs/02)</span>
+      <span>governance/ (aplica docs/04 em código)</span>
+      <span>design/ (docs/07 especifica)</span>
+      <span>client_packs/ (docs/08 especifica)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>.claude/agents/</h3><span class="caminho">12 arquivos .md</span></div>
+    <p>Definições de subagente do Claude Code — 6 para operar o marketing da Drone Experience
+    (analista-marketing → gerente-marketing → diretor-cmo, mais os especialistas video-analyzer,
+    meta-ads, google-ads) e 6 para o Conselho (5 perspectivas + presidente).</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>prompts/prompt-mestre.md (regras dos 6 de marketing)</span>
+      <span>prompts/conselho-protocolo.md (regras dos 6 do conselho)</span>
+      <span>governance/ (toda ação real passa pelo guardrail)</span>
+      <span>app/services/conselho.py (lê o texto das personas do conselho)</span>
+      <span>conselho/base-de-conhecimento/ (contexto que os 6 do conselho leem)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>prompts/</h3><span class="caminho">3 arquivos .md</span></div>
+    <p><span class="mono">prompt-mestre.md</span> — instrução central dos 6 agentes de marketing.
+    <span class="mono">reuniao-agentes.md</span> — template usado pelo diretor-cmo em decisões
+    relevantes. <span class="mono">conselho-protocolo.md</span> — protocolo de convocação e
+    formato de saída dos 6 agentes do conselho.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>.claude/agents/ (todos os 12 seguem um destes prompts)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>templates/</h3><span class="caminho">4 arquivos .md</span></div>
+    <p>Fichas operacionais prontas para preencher: <span class="mono">video-score.md</span> (usado
+    pelo video-analyzer), <span class="mono">dashboard-executivo.md</span> e
+    <span class="mono">motor-orcamento.md</span> (diretor-cmo/gerente-marketing),
+    <span class="mono">log-de-contas.md</span> (registro de credenciais conectadas).</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>.claude/agents/ (usados pelos agentes de marketing)</span>
+      <span>docs/05 e docs/06 (referenciam log-de-contas.md)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>governance/</h3><span class="caminho">Python — models.py, config.py, guardrail.py, action_log.py</span></div>
+    <p>O enforcement técnico do sistema de aprovação em 3 níveis. <span class="mono">avaliar_acao()</span>
+    decide de forma determinística e testada se uma ação é permitida, pendente de aprovação ou
+    bloqueada — não depende de nenhum agente de IA "lembrar" da regra.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>config/governance.yaml (regras do Kernel)</span>
+      <span>client_packs/*/metas.yaml (tetos do Client Pack)</span>
+      <span>tests/ (12 testes cobrindo este módulo)</span>
+      <span>app/routers/governanca.py (exposto como API real)</span>
+      <span>data/action_log.jsonl (grava toda decisão aqui)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>client_packs/</h3><span class="caminho">drone-experience/cliente.yaml, metas.yaml</span></div>
+    <p>O que muda por cliente, como dado — não como texto embutido em prompt. Primeira prova real
+    da arquitetura Kernel + Client Pack descrita em docs/08.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>governance/config.py (lê os tetos daqui)</span>
+      <span>app/services/portfolio.py (expõe estes dados na tela Portfólio)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>config/</h3><span class="caminho">governance.yaml, .env.example</span></div>
+    <p><span class="mono">governance.yaml</span> é o Kernel de regras (mapeamento tipo de ação →
+    nível de aprovação, válido para todo cliente). <span class="mono">.env.example</span> é o
+    molde de credenciais — copiado para <span class="mono">config/.env</span> local (nunca commitado).</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>governance/config.py (lê governance.yaml)</span>
+      <span>app/main.py (carrega config/.env)</span>
+      <span>.gitignore (garante que .env real nunca é versionado)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>tests/</h3><span class="caminho">test_guardrail.py, test_action_log.py</span></div>
+    <p>12 testes automatizados (<span class="mono">unittest</span>, biblioteca padrão) que provam
+    o comportamento do <span class="mono">governance/</span>. Rodar:
+    <span class="mono">python3 -m unittest discover -s tests</span>.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>governance/ (é o que está sendo testado)</span>
+      <span>docs/03 (trava explícita: precisam passar antes da Fase 6)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>design/</h3><span class="caminho">tokens.css, prototipo-orbita.html</span></div>
+    <p>Fonte única dos tokens visuais (cor, tipografia, espaçamento) do design system "Órbita" —
+    dark-first, cores de governança travadas. O protótipo é a vitrine navegável desses componentes.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>app/main.py (monta /design para servir tokens.css à aplicação real, sem duplicar)</span>
+      <span>docs/07 (especificação completa)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>app/</h3><span class="caminho">main.py, routers/, services/, static/</span></div>
+    <p>A aplicação real — FastAPI servindo um frontend estático. Não é mais protótipo: o
+    guardrail, o portfólio e a trilha de auditoria são dados/lógica de verdade; o Órbita Chat
+    chama o Gemini quando configurado.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>governance/ (importado diretamente, mesmo processo Python)</span>
+      <span>client_packs/ (fonte da tela Portfólio)</span>
+      <span>design/tokens.css (estilo da interface)</span>
+      <span>.claude/agents/conselho-*.md (personas do Órbita Chat)</span>
+      <span>conselho/base-de-conhecimento/ (contexto injetado em cada resposta do chat)</span>
+      <span>data/action_log.jsonl (lê e escreve a trilha de auditoria)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>conselho/</h3><span class="caminho">README.md, base-de-conhecimento/ (este arquivo mora aqui)</span></div>
+    <p>Subprojeto de análise multi-perspectiva + a base de conhecimento que resume todo o resto do
+    repositório. Alimenta os 6 agentes <span class="mono">conselho-*</span> e o Órbita Chat dentro
+    de <span class="mono">app/</span>.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>.claude/agents/conselho-* (leem esta base antes de responder)</span>
+      <span>app/services/conselho.py (injeta esta base em cada chamada ao Gemini)</span>
+      <span>prompts/conselho-protocolo.md (protocolo de convocação)</span>
+    </div>
+  </div>
+
+  <div class="pasta">
+    <div class="pasta-head"><h3>data/</h3><span class="caminho">action_log.jsonl (gitignored)</span></div>
+    <p>A trilha de auditoria real, append-only. Hoje normalmente vazia — significa que nenhuma
+    ação real ainda foi avaliada pelo guardrail, não que algo esteja quebrado.</p>
+    <div class="conecta">
+      <span class="conecta-lbl">Conecta com</span>
+      <span>governance/action_log.py (único código que escreve aqui)</span>
+      <span>app/ (telas Aprovações e Auditoria leem este arquivo)</span>
+    </div>
+  </div>
+</section>
+
+<section id="fluxo-guardrail">
+  <h2>Fluxo real: testar uma ação no guardrail</h2>
+  <p class="intro">Um exemplo concreto, ponta a ponta, de como as camadas acima realmente se
+  encaixam quando alguém usa a aplicação.</p>
+  <div class="fluxo">
+    <div class="passo"><span class="n">1</span><div class="t"><b>app/static (tela "Drone Experience")</b>
+      <p>Alguém preenche o formulário "Testar a decisão real" e envia.</p></div></div>
+    <div class="passo"><span class="n">2</span><div class="t"><b>app/routers/governanca.py</b>
+      <p>Recebe o POST em <span class="mono">/api/avaliar-acao</span> e chama <span class="mono">governance.avaliar_acao()</span>.</p></div></div>
+    <div class="passo"><span class="n">3</span><div class="t"><b>governance/guardrail.py</b>
+      <p>Lê o nível da ação em <span class="mono">config/governance.yaml</span> (Kernel) e o teto de gasto em <span class="mono">client_packs/drone-experience/metas.yaml</span> (Client Pack), e decide: permitida, pendente de aprovação ou bloqueada.</p></div></div>
+    <div class="passo"><span class="n">4</span><div class="t"><b>governance/action_log.py</b>
+      <p>Grava a decisão em <span class="mono">data/action_log.jsonl</span> — append-only, nunca reescrito.</p></div></div>
+    <div class="passo"><span class="n">5</span><div class="t"><b>app/static (telas "Aprovações" e "Auditoria")</b>
+      <p>Na próxima visita a essas telas, o mesmo registro aparece — porque ambas leem o mesmo arquivo real.</p></div></div>
+  </div>
+</section>
+
+<section id="fluxo-chat">
+  <h2>Fluxo real: uma pergunta no Órbita Chat</h2>
+  <div class="fluxo">
+    <div class="passo"><span class="n">1</span><div class="t"><b>app/static/js/app.js</b>
+      <p>Envia a pergunta digitada para <span class="mono">POST /api/conselho</span>.</p></div></div>
+    <div class="passo"><span class="n">2</span><div class="t"><b>app/services/conselho.py</b>
+      <p>Para cada um dos 5 conselheiros, lê o corpo de <span class="mono">.claude/agents/conselho-*.md</span> (a persona) e injeta toda <span class="mono">conselho/base-de-conhecimento/</span> como contexto.</p></div></div>
+    <div class="passo"><span class="n">3</span><div class="t"><b>API do Gemini</b>
+      <p>Responde cada uma das 5 perspectivas; em seguida, o mesmo processo roda para <span class="mono">conselho-presidente</span>, que recebe os 5 relatórios e sintetiza o veredicto.</p></div></div>
+    <div class="passo"><span class="n">4</span><div class="t"><b>Sem GEMINI_API_KEY (ou falha na chamada)</b>
+      <p>Cai para uma resposta de exemplo, claramente rotulada — nunca finge uma resposta real.</p></div></div>
+    <div class="passo"><span class="n">5</span><div class="t"><b>app/static (drawer do Órbita Chat)</b>
+      <p>Renderiza os 5 cartões + o veredicto, no mesmo formato descrito em <span class="mono">prompts/conselho-protocolo.md</span>.</p></div></div>
+  </div>
+</section>
+
+<section id="estado-atual">
+  <h2>Estado atual, em uma frase por camada</h2>
+  <div class="callout">
+    <b>Especificação e código: prontos e testados. Dado real de cliente: ainda não existe.</b>
+    <p class="muted">Docs, agentes, governança e a aplicação real já funcionam de ponta a ponta —
+    testei cada peça ao construí-la. O que falta é a Fase 1 do roadmap: conectar Instagram,
+    Facebook, Meta Ads e Google Ads de verdade (<span class="mono">docs/05-conexao-apis-passo-a-passo.md</span>).
+    Até lá, as telas de desempenho mostram estado explícito de "sem dado real" em vez de números
+    inventados — ver <a href="04-roadmap-e-status-atual.md">04-roadmap-e-status-atual.md</a> para
+    o status vivo, atualizado a cada marco real.</p>
+  </div>
+</section>
+
+<footer>
+  Órbita · Marketing AI DroneExperience.marketing — este arquivo é um mapa, não a fonte de
+  verdade. Em caso de dúvida, o código e os documentos citados aqui sempre vencem.
+  Voltar para <a href="00-indice.md">00-indice.md</a> ou <a href="../../CLAUDE.md">CLAUDE.md</a>.
+</footer>
+
+</div>
+</body>
+</html>

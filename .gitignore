@@ -1,0 +1,35 @@
+# Credenciais e variáveis de ambiente — nunca commitar
+.env
+.env.local
+*.env
+
+# Dependências de Node.js
+node_modules/
+
+# Ambiente virtual Python (recriável via requirements.txt)
+.venv/
+venv/
+
+# Cache/bytecode de Python
+__pycache__/
+*.pyc
+
+# Estado local do Claude Code (não é parte do projeto)
+.claude/scheduled_tasks.lock
+
+# Vercel
+.vercel/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Trilha de auditoria de ações reais (dado operacional do cliente, não artefato do projeto)
+data/action_log.jsonl
+
+# Arquivos temporários de editor
+*.swp
+*.swo

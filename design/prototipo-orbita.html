@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órbita Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* ============ TOKENS (espelho de design/tokens.css) ============ */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --surface-2:#F4F7F8; --sunk:#E6ECEF;
+  --line:#DAE2E6; --line-strong:#BCC9CF;
+  --text:#0E1A20; --text-2:#4A5D67; --text-3:#72868F; --on-accent:#FFFFFF;
+  --advisory:#2F7D4F; --advisory-bg:#E4F2EA;
+  --caution:#A87008;  --caution-bg:#FBF0DA;
+  --warning:#B23A2C;  --warning-bg:#FAE7E4;
+  --accent:#0B8DA3; --accent-soft:#DCEEF2; --accent-strong:#076B7D;
+  --series-1:#0B8DA3; --series-2:#C2703B; --series-3:#5B6FA8; --series-4:#6E8C3A;
+  --shadow-1:0 1px 2px rgba(14,26,32,.06),0 1px 1px rgba(14,26,32,.04);
+  --shadow-2:0 4px 16px rgba(14,26,32,.10);
+  --shadow-3:0 18px 48px rgba(14,26,32,.18);
+  --f-display:"Archivo","Segoe UI",system-ui,sans-serif;
+  --f-body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --f-data:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1014; --surface:#121A20; --surface-2:#18232B; --sunk:#080D10;
+    --line:#23323C; --line-strong:#33474F;
+    --text:#E4EDF1; --text-2:#9CB0BA; --text-3:#6B828E; --on-accent:#052A31;
+    --advisory:#4FB477; --advisory-bg:#10241A;
+    --caution:#E2A32B;  --caution-bg:#2A2114;
+    --warning:#E05A4B;  --warning-bg:#2C1613;
+    --accent:#35C9DE; --accent-soft:#0E2A31; --accent-strong:#7FE2F0;
+    --series-1:#35C9DE; --series-2:#E09257; --series-3:#8C9EDC; --series-4:#9CBE5C;
+    --shadow-1:0 1px 2px rgba(0,0,0,.5);
+    --shadow-2:0 4px 16px rgba(0,0,0,.45);
+    --shadow-3:0 18px 48px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1014; --surface:#121A20; --surface-2:#18232B; --sunk:#080D10;
+  --line:#23323C; --line-strong:#33474F;
+  --text:#E4EDF1; --text-2:#9CB0BA; --text-3:#6B828E; --on-accent:#052A31;
+  --advisory:#4FB477; --advisory-bg:#10241A;
+  --caution:#E2A32B;  --caution-bg:#2A2114;
+  --warning:#E05A4B;  --warning-bg:#2C1613;
+  --accent:#35C9DE; --accent-soft:#0E2A31; --accent-strong:#7FE2F0;
+  --series-1:#35C9DE; --series-2:#E09257; --series-3:#8C9EDC; --series-4:#9CBE5C;
+  --shadow-1:0 1px 2px rgba(0,0,0,.5);
+  --shadow-2:0 4px 16px rgba(0,0,0,.45);
+  --shadow-3:0 18px 48px rgba(0,0,0,.55);
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);
+     font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-3);
+         font-weight:600;font-family:var(--f-body)}
+.mono{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}
+.rule{height:7px;background-image:repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px 11px);
+      opacity:.75}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+/* ============ TOPO ============ */
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:28px;height:58px}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:var(--f-display);font-weight:700;
+       font-size:17px;letter-spacing:.02em}
+.brand span{width:9px;height:9px;background:var(--accent);border-radius:50%;
+            box-shadow:0 0 0 3px var(--accent-soft);display:inline-block}
+.brand small{font-family:var(--f-data);font-size:10.5px;color:var(--text-3);font-weight:500;letter-spacing:.06em}
+.topnav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.topnav a{font-size:13px;color:var(--text-2);text-decoration:none;padding:6px 11px;border-radius:4px;font-weight:500}
+.topnav a:hover{background:var(--surface-2);color:var(--text)}
+
+/* ============ HERO ============ */
+.hero{padding:76px 0 56px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:700;line-height:1.04;max-width:17ch}
+.hero .lede{margin-top:22px;max-width:62ch;font-size:17px;color:var(--text-2)}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:end}
+.hero-facts{display:flex;flex-direction:column;gap:1px;background:var(--line);
+            border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hero-fact{background:var(--surface);padding:14px 16px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.hero-fact b{font-family:var(--f-data);font-size:13px;font-weight:600;color:var(--text)}
+.hero-fact span{font-size:12.5px;color:var(--text-3)}
+
+/* ============ SEÇÕES ============ */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:34px}
+.sec-head h2{font-size:1.7rem;font-weight:600;margin-top:9px}
+.sec-head p{margin-top:12px;max-width:66ch;color:var(--text-2)}
+
+/* ============ CARDS GENÉRICOS ============ */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:8px}
+.card p{font-size:14px;color:var(--text-2)}
+
+/* ============ TOKENS: COR ============ */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.sw-chip{height:56px}
+.sw-meta{padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.sw-meta b{font-size:12.5px;font-weight:600}
+.sw-meta code{font-family:var(--f-data);font-size:11px;color:var(--text-3)}
+.lock-note{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);
+           border-left:3px solid var(--warning);border-radius:6px;padding:14px 16px;margin-top:16px;font-size:13.5px;color:var(--text-2)}
+
+/* ============ TOKENS: TIPO ============ */
+.type-row{display:grid;grid-template-columns:132px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.type-row:first-child{border-top:0}
+.type-row .lbl{font-size:11.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.spec-display{font-family:var(--f-display);font-weight:700;font-size:34px;letter-spacing:-.02em}
+.spec-body{font-family:var(--f-body);font-size:16px;max-width:62ch}
+.spec-data{font-family:var(--f-data);font-size:19px;font-weight:500;letter-spacing:-.01em}
+
+.scale-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.scale-box{background:var(--accent-soft);border:1px solid var(--line);border-radius:4px;
+           display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;
+           font-family:var(--f-data);font-size:10px;color:var(--text-2)}
+
+/* ============ COMPONENTES-ASSINATURA ============ */
+.comp{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.comp-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;
+           background:var(--surface-2)}
+.comp-head b{font-size:13.5px;font-weight:600;font-family:var(--f-display)}
+.comp-head span{font-size:12px;color:var(--text-3)}
+.comp-body{padding:20px 18px}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* selo de nível */
+.lvl{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;
+     padding:4px 9px;border-radius:4px;border:1px solid;font-family:var(--f-body);
+     letter-spacing:.02em;white-space:nowrap}
+.lvl i{width:7px;height:7px;border-radius:50%;background:currentColor;font-style:normal;flex:none}
+.lvl-1{color:var(--advisory);background:var(--advisory-bg);border-color:color-mix(in srgb,var(--advisory) 34%,transparent)}
+.lvl-2{color:var(--caution);background:var(--caution-bg);border-color:color-mix(in srgb,var(--caution) 34%,transparent)}
+.lvl-3{color:var(--warning);background:var(--warning-bg);border-color:color-mix(in srgb,var(--warning) 34%,transparent)}
+
+/* modo de autonomia */
+.mode{display:flex;flex-direction:column;gap:6px}
+.mode-top{display:flex;align-items:center;gap:9px}
+.mode-steps{display:flex;gap:3px}
+.mode-steps i{width:15px;height:9px;border:1px solid var(--line-strong);border-radius:2px;display:block}
+.mode-steps i.on{background:var(--accent);border-color:var(--accent)}
+.mode-name{font-size:13px;font-weight:600}
+.mode-cap{font-family:var(--f-data);font-size:11.5px;color:var(--text-3)}
+
+/* medidor de teto */
+.meter{display:flex;flex-direction:column;gap:5px}
+.meter-bar{height:8px;background:var(--sunk);border-radius:2px;position:relative;overflow:hidden}
+.meter-fill{height:100%;background:var(--accent);border-radius:2px}
+.meter-fill.hot{background:var(--caution)}
+.meter-fill.over{background:var(--warning)}
+.meter-lbl{display:flex;justify-content:space-between;font-family:var(--f-data);font-size:11px;color:var(--text-3)}
+
+/* KPI tiles com camada de prioridade */
+.kpi-deck{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.kpi .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kpi .name{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:600}
+.kpi .prio{font-family:var(--f-data);font-size:10px;color:var(--text-3);border:1px solid var(--line);
+           border-radius:3px;padding:1px 5px;flex:none}
+.kpi .v{font-family:var(--f-data);font-weight:600;letter-spacing:-.02em;margin-top:10px;line-height:1}
+.kpi .sub{font-size:12px;color:var(--text-2);margin-top:7px}
+.kpi-t1{grid-column:span 3}
+.kpi-t1 .v{font-size:44px;color:var(--accent)}
+.kpi-t2{grid-column:span 3}
+.kpi-t2 .v{font-size:34px}
+.kpi-t3{grid-column:span 2}
+.kpi-t3 .v{font-size:26px}
+.vanity{grid-column:span 6;border-style:dashed;background:transparent}
+.vanity-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.vanity-head b{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:600}
+.vanity-row{display:flex;flex-wrap:wrap;gap:26px}
+.vanity-row div{display:flex;flex-direction:column;gap:2px}
+.vanity-row .vv{font-family:var(--f-data);font-size:16px;color:var(--text-2);font-weight:500}
+.vanity-row .vn{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em}
+.ok{color:var(--advisory)} .bad{color:var(--warning)} .warn{color:var(--caution)}
+
+/* cartão de decisão */
+.dec{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.dec-top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dec-top .agent{font-family:var(--f-data);font-size:11.5px;color:var(--text-3)}
+.dec-top .ttl{font-family:var(--f-display);font-weight:600;font-size:15px;flex:1;min-width:200px}
+.dec-fields{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.df{padding:13px 18px;border-top:1px solid var(--line)}
+.df:nth-child(odd){border-right:1px solid var(--line)}
+.df .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-3);font-weight:600}
+.df .val{font-size:13.5px;margin-top:4px;color:var(--text)}
+.df.wide{grid-column:span 2;border-right:0}
+.df.money .val{font-family:var(--f-data);font-weight:600}
+.df.money{background:var(--surface-2)}
+.dec-actions{display:flex;gap:9px;padding:14px 18px;border-top:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.btn{font-family:var(--f-body);font-size:13px;font-weight:600;padding:8px 15px;border-radius:5px;
+     border:1px solid var(--line-strong);background:var(--surface);color:var(--text);cursor:pointer}
+.btn-primary{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
+.btn:hover{border-color:var(--accent)}
+.dec-actions .hint{font-size:12px;color:var(--text-3);margin-left:auto}
+
+/* VIDEO SCORE */
+.vs{display:grid;grid-template-columns:190px 1fr;gap:26px}
+.vs-score{text-align:center;border:1px solid var(--line);border-radius:8px;padding:18px 12px;background:var(--surface-2)}
+.vs-final{font-family:var(--f-data);font-size:58px;font-weight:600;line-height:1;color:var(--accent);letter-spacing:-.03em}
+.vs-final sup{font-size:16px;color:var(--text-3);font-weight:400}
+.vs-split{display:flex;justify-content:center;gap:18px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.vs-split div{display:flex;flex-direction:column;gap:1px}
+.vs-split b{font-family:var(--f-data);font-size:17px;font-weight:600}
+.vs-split span{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3)}
+.vs-weights{font-family:var(--f-data);font-size:10.5px;color:var(--text-3);margin-top:12px}
+.crit-group{margin-bottom:16px}
+.crit-group>b{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-3);
+              display:block;margin-bottom:9px;font-weight:600;font-family:var(--f-body)}
+.crit{display:grid;grid-template-columns:118px 1fr 38px;gap:12px;align-items:center;padding:3.5px 0;font-size:13px}
+.crit-bar{height:6px;background:var(--sunk);border-radius:2px;overflow:hidden}
+.crit-bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.crit-bar i.low{background:var(--caution)}
+.crit .n{font-family:var(--f-data);font-size:12.5px;text-align:right;color:var(--text-2)}
+
+/* estado de dados insuficientes */
+.insuf{border:1px dashed var(--line-strong);border-radius:8px;padding:20px;background:var(--surface-2)}
+.insuf b{display:block;font-family:var(--f-display);font-size:14px;margin-bottom:6px}
+.insuf ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--text-2)}
+.insuf li{margin-bottom:3px}
+
+/* trilha de agentes */
+.trail{display:flex;gap:0;overflow-x:auto;padding-bottom:6px}
+.tstep{flex:1;min-width:158px;padding:14px 16px;border:1px solid var(--line);border-right:0;background:var(--surface);position:relative;cursor:pointer}
+.tstep:hover{background:var(--surface-2)}
+.tstep:last-child{border-right:1px solid var(--line)}
+.tstep:first-child{border-radius:8px 0 0 8px}
+.tstep:last-child{border-radius:0 8px 8px 0}
+.tstep .num{font-family:var(--f-data);font-size:10.5px;color:var(--accent-strong);font-weight:600}
+.tstep .who{font-family:var(--f-data);font-size:12.5px;font-weight:600;margin-top:4px}
+.tstep .what{font-size:12.5px;color:var(--text-2);margin-top:5px}
+.tstep .when{font-family:var(--f-data);font-size:10.5px;color:var(--text-3);margin-top:8px}
+
+/* ============ PROTÓTIPO: MOLDURA DE CONSOLE ============ */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font-family:var(--f-body);font-size:13px;font-weight:600;padding:8px 14px;border-radius:5px;
+     border:1px solid var(--line);background:var(--surface);color:var(--text-2);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
+.screen[hidden]{display:none}
+.console{border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--surface);
+         box-shadow:var(--shadow-3)}
+.console-chrome{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--sunk);
+                border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line-strong);display:block}
+.urlbar{font-family:var(--f-data);font-size:11.5px;color:var(--text-3);background:var(--surface);
+        border:1px solid var(--line);border-radius:4px;padding:3px 12px;flex:1;max-width:440px}
+.console-body{display:grid;grid-template-columns:196px 1fr}
+.side{background:var(--surface-2);border-right:1px solid var(--line);padding:16px 0}
+.side-cli{padding:0 14px 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.side-cli .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-3);font-weight:600}
+.side-cli .pick{display:flex;align-items:center;gap:8px;margin-top:8px;background:var(--surface);
+                border:1px solid var(--line);border-radius:5px;padding:7px 9px;font-size:12.5px;font-weight:600}
+.side-cli .pick i{width:18px;height:18px;border-radius:4px;background:var(--accent-strong);flex:none;
+                  display:grid;place-items:center;color:var(--on-accent);font-size:9px;font-weight:700;
+                  font-family:var(--f-display);font-style:normal}
+.side-cli .pick .car{margin-left:auto;color:var(--text-3);font-size:10px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:7px 14px;font-size:13px;color:var(--text-2)}
+.nav-item.on{color:var(--text);font-weight:600;box-shadow:inset 2px 0 0 var(--accent);background:var(--surface)}
+.nav-item .pill{margin-left:auto;font-family:var(--f-data);font-size:10px;background:var(--caution-bg);
+                color:var(--caution);border-radius:9px;padding:1px 6px;font-weight:600}
+.nav-sep{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);
+         padding:14px 14px 6px;font-weight:600}
+.main{padding:22px 24px;min-width:0}
+.main-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.main-head h3{font-size:19px;font-weight:600}
+.main-head .sub{font-size:12.5px;color:var(--text-3);margin-top:3px}
+.main-head .right{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+
+/* tabela de portfólio */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:13px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-3);
+   font-weight:600;padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td .cli{display:flex;align-items:center;gap:9px;font-weight:600}
+td .cli i{width:20px;height:20px;border-radius:4px;display:grid;place-items:center;font-size:9px;
+          font-weight:700;font-family:var(--f-display);font-style:normal;color:var(--surface);flex:none}
+td.num{font-family:var(--f-data);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* alerta */
+.alert{display:flex;gap:12px;align-items:flex-start;border:1px solid;border-radius:7px;padding:12px 15px;font-size:13px}
+.alert-warn{background:var(--caution-bg);border-color:color-mix(in srgb,var(--caution) 32%,transparent);color:var(--text)}
+.alert-crit{background:var(--warning-bg);border-color:color-mix(in srgb,var(--warning) 32%,transparent);color:var(--text)}
+.alert b{font-weight:600}
+.alert .ic{font-family:var(--f-data);font-weight:700;flex:none}
+
+/* log */
+.log{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.log-row{display:grid;grid-template-columns:132px 118px 1fr auto;gap:14px;padding:11px 15px;
+         border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.log-row:last-child{border-bottom:0}
+.log-row .ts{font-family:var(--f-data);font-size:11.5px;color:var(--text-3)}
+.log-row .ag{font-family:var(--f-data);font-size:11.5px;color:var(--accent-strong)}
+.log-row .why{color:var(--text-2);font-size:12.5px}
+
+/* expansão */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stack{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+.stack.kernel{border-top:3px solid var(--accent)}
+.stack.pack{border-top:3px solid var(--caution)}
+.stack h3{font-size:14px;font-weight:600;margin-bottom:4px}
+.stack .cap{font-size:12.5px;color:var(--text-3);margin-bottom:14px}
+.stack ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1px}
+.stack li{font-family:var(--f-data);font-size:12.5px;padding:7px 10px;background:var(--surface-2);
+          border-radius:4px;color:var(--text-2)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+.step{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--surface)}
+.step .d{font-family:var(--f-data);font-size:11px;color:var(--accent-strong);font-weight:600}
+.step b{display:block;font-size:13px;font-weight:600;margin:6px 0 5px;font-family:var(--f-display)}
+.step p{font-size:12.5px;color:var(--text-2)}
+
+/* ============ CONSELHO: CHAT GLOBAL (disponível em qualquer tela) ============ */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+         clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.council-fab{position:fixed;right:24px;bottom:24px;z-index:80;display:flex;align-items:center;gap:9px;
+            font-family:var(--f-body);font-weight:600;font-size:13.5px;color:var(--on-accent);
+            background:var(--accent-strong);border:1px solid var(--accent-strong);border-radius:999px;
+            padding:12px 18px 12px 14px;box-shadow:var(--shadow-3);cursor:pointer}
+.council-fab span{font-size:17px;line-height:1}
+.council-fab span.council-fab-label{font-size:13.5px;font-family:var(--f-body);font-weight:600}
+.council-fab[aria-expanded="true"]{background:var(--surface);color:var(--text);border-color:var(--line-strong)}
+
+.council-drawer{position:fixed;right:24px;bottom:88px;z-index:81;width:392px;max-width:calc(100vw - 32px);
+                max-height:min(640px,calc(100vh - 120px));display:flex;flex-direction:column;
+                background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;
+                box-shadow:var(--shadow-3);overflow:hidden}
+.council-drawer[hidden]{display:none}
+.council-head{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 14px;
+             border-bottom:1px solid var(--line);background:var(--surface-2)}
+.council-head h3{font-size:15px;font-weight:600;margin-top:4px}
+.council-close{margin-left:auto;flex:none;width:28px;height:28px;border-radius:6px;border:1px solid var(--line);
+               background:var(--surface);color:var(--text-2);cursor:pointer;font-size:13px}
+.council-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.council-msg-user{align-self:flex-end;max-width:88%;background:var(--accent-soft);color:var(--text);
+                  border-radius:10px 10px 2px 10px;padding:9px 13px;font-size:13.5px}
+.council-msg-user p{margin:0}
+.council-msg-bot{display:flex;flex-direction:column;gap:8px}
+.council-report{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-2)}
+.council-report-head{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;margin-bottom:5px;
+                     text-transform:uppercase;letter-spacing:.05em;color:var(--text-2)}
+.council-report-head span{font-size:13px}
+.council-report p{font-size:13px;color:var(--text);margin:0;line-height:1.5}
+.council-report code{font-family:var(--f-data);font-size:11.5px;background:var(--surface);padding:1px 5px;border-radius:3px}
+.council-verdict{background:var(--advisory-bg);border-color:color-mix(in srgb,var(--advisory) 35%,transparent)}
+.council-verdict .council-report-head{color:var(--advisory)}
+.council-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.council-form input{flex:1;font:inherit;font-size:13.5px;padding:9px 12px;border-radius:8px;
+                    border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.council-send{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--accent-strong);
+             background:var(--accent-strong);color:var(--on-accent);font-size:14px;cursor:pointer}
+.council-foot{font-size:10.5px;color:var(--text-3);padding:0 14px 12px;text-align:center}
+
+footer{padding:44px 0 60px;color:var(--text-3);font-size:13px}
+footer .fnote{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .console-body{grid-template-columns:1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line)}
+  .kpi-deck{grid-template-columns:repeat(2,1fr)}
+  .kpi-t1,.kpi-t2,.kpi-t3,.vanity{grid-column:span 2}
+  .vs{grid-template-columns:1fr}
+  .split,.comp-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .dec-fields{grid-template-columns:1fr}
+  .df:nth-child(odd){border-right:0}
+  .df.wide{grid-column:span 1}
+  .log-row{grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:560px){
+  .type-row{grid-template-columns:1fr;gap:6px}
+  .council-drawer{right:10px;left:10px;bottom:78px;width:auto;max-width:none}
+  .council-fab{right:14px;bottom:14px}
+  .council-fab .council-fab-label{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span></span>ÓRBITA <small>v0.1</small></div>
+    <nav class="topnav">
+      <a href="#fundacao">Fundação</a>
+      <a href="#tokens">Tokens</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#prototipo">Protótipo</a>
+      <a href="#expansao">Expansão</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Design system e protótipo · console de marketing assistido por IA</p>
+        <h1>O painel onde a decisão da IA passa por um humano.</h1>
+        <p class="lede">A Drone Experience já tem o motor: seis agentes, dez regras, prioridade de KPI e três
+        níveis de aprovação. O que falta para atender o segundo, o décimo e o quinquagésimo cliente é a
+        camada onde essa governança acontece — uma tela em que aprovar, recusar e auditar leva segundos,
+        e em que confundir alcance com resultado fica visualmente difícil.</p>
+      </div>
+      <div class="hero-facts">
+        <div class="hero-fact"><span>Linguagem visual</span><b>Painel de instrumentos</b></div>
+        <div class="hero-fact"><span>Anunciadores travados</span><b>3 níveis de aprovação</b></div>
+        <div class="hero-fact"><span>White-label</span><b>1 token de marca</b></div>
+        <div class="hero-fact"><span>Telas no protótipo</span><b>5</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FUNDAÇÃO ================= -->
+  <section id="fundacao">
+    <div class="sec-head">
+      <p class="eyebrow">Fundação</p>
+      <h2>Três regras do sistema que só existem de verdade quando há tela</h2>
+      <p>O design system não foi desenhado a partir de gosto visual. Cada decisão abaixo é a tradução
+      literal de uma regra que já está escrita em <span class="mono">prompt-mestre.md</span> e
+      <span class="mono">04-kpis-e-seguranca.md</span>.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Prioridade de KPI vira hierarquia de layout</h3>
+        <p>A regra 6 ordena Conversão &gt; CPA/CPL &gt; CAC &gt; Receita &gt; ROAS &gt; CTR/CPC/CPM &gt;
+        Alcance. No console, o <b>tamanho do tile deriva da prioridade do KPI</b>, não do layout.
+        Métricas de vaidade vivem num grupo compacto e rotulado. A regra 5 deixa de depender de
+        disciplina e vira restrição física da tela.</p>
+      </div>
+      <div class="card">
+        <h3>Os 3 níveis herdam o código de cockpit</h3>
+        <p>Verde advisório, âmbar atenção, vermelho alerta. Nível 1 automático, nível 2 aprovação,
+        nível 3 obrigatório aprovar. Essas três cores são <b>semânticas travadas</b>: nenhum cliente
+        white-label pode reatribuí-las à marca dele, porque elas carregam significado de governança,
+        não de identidade.</p>
+      </div>
+      <div class="card">
+        <h3>"Dados insuficientes" é estado de primeira classe</h3>
+        <p>A regra 8 proíbe inventar informação, e o Video Analyzer é proibido de dar nota sem material.
+        Então a ausência de dado não é vazio nem erro: tem componente próprio, traço tracejado e lista
+        explícita do que falta. Precisa parecer uma resposta intencional do sistema — porque é.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOKENS ================= -->
+  <section id="tokens">
+    <div class="sec-head">
+      <p class="eyebrow">Tokens</p>
+      <h2>Cor, tipo e ritmo</h2>
+      <p>Arquivo executável em <span class="mono">design/tokens.css</span>. Os neutros têm viés frio
+      azul-esverdeado para conversar com o acento — nenhum cinza puro. Dark-first: o console opera em
+      escuro, e o tema claro existe para relatório, apresentação e impressão.</p>
+    </div>
+
+    <p class="eyebrow" style="margin-bottom:12px">Anunciadores de governança — não personalizáveis</p>
+    <div class="sw-grid">
+      <div class="sw"><div class="sw-chip" style="background:var(--advisory)"></div>
+        <div class="sw-meta"><b>Nível 1 · Automático</b><code>--ob-advisory</code></div></div>
+      <div class="sw"><div class="sw-chip" style="background:var(--caution)"></div>
+        <div class="sw-meta"><b>Nível 2 · Aprovação</b><code>--ob-caution</code></div></div>
+      <div class="sw"><div class="sw-chip" style="background:var(--warning)"></div>
+        <div class="sw-meta"><b>Nível 3 · Obrigatório aprovar</b><code>--ob-warning</code></div></div>
+    </div>
+
+    <p class="eyebrow" style="margin:28px 0 12px">Superfícies, texto e marca</p>
+    <div class="sw-grid">
+      <div class="sw"><div class="sw-chip" style="background:var(--bg)"></div>
+        <div class="sw-meta"><b>Fundo</b><code>--ob-bg</code></div></div>
+      <div class="sw"><div class="sw-chip" style="background:var(--surface);border-bottom:1px solid var(--line)"></div>
+        <div class="sw-meta"><b>Painel</b><code>--ob-surface</code></div></div>
+      <div class="sw"><div class="sw-chip" style="background:var(--text)"></div>
+        <div class="sw-meta"><b>Texto primário</b><code>--ob-text</code></div></div>
+      <div class="sw"><div class="sw-chip" style="background:var(--text-2)"></div>
+        <div class="sw-meta"><b>Texto secundário</b><code>--ob-text-2</code></div></div>
+      <div class="sw"><div class="sw-chip" style="background:var(--accent)"></div>
+        <div class="sw-meta"><b>Marca do cliente</b><code>--ob-accent</code></div></div>
+    </div>
+
+    <div class="lock-note">
+      <span class="mono" aria-hidden="true">!</span>
+      <span><b>Regra de white-label:</b> trocar de cliente troca <span class="mono">--ob-accent</span> e o
+      logotipo. Só isso. Se um cliente pedir para "deixar o vermelho mais suave" nos alertas, a resposta é
+      não — o vermelho é a trava de nível 3, e ela não negocia com identidade visual.</span>
+    </div>
+
+    <p class="eyebrow" style="margin:34px 0 6px">Tipografia</p>
+    <div class="rule" style="margin-bottom:14px"></div>
+    <div class="type-row">
+      <div class="lbl">Display<br><span class="mono" style="font-size:11px">Archivo 600/700</span></div>
+      <div class="spec-display">Fila de aprovações</div>
+    </div>
+    <div class="type-row">
+      <div class="lbl">Texto<br><span class="mono" style="font-size:11px">Barlow 400/500/600</span></div>
+      <div class="spec-body">Barlow tem raiz em sinalização de transporte: legível em tamanho pequeno,
+      neutra em bloco corrido, e conversa com a linguagem de instrumento sem virar caricatura aeronáutica.</div>
+    </div>
+    <div class="type-row">
+      <div class="lbl">Dados<br><span class="mono" style="font-size:11px">IBM Plex Mono 400/500</span></div>
+      <div class="spec-data">CPL R$ 18,40 · CPA R$ 63,72 · ROAS 4,8x</div>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:14px">Toda métrica usa
+    <span class="mono">tabular-nums</span> — colunas de números alinham e ficam comparáveis na vertical,
+    como leitura de instrumento e não de texto corrido.</p>
+
+    <p class="eyebrow" style="margin:34px 0 12px">Espaçamento · base 4</p>
+    <div class="scale-row">
+      <div class="scale-box" style="width:4px;height:24px"></div>
+      <div class="scale-box" style="width:8px;height:32px"></div>
+      <div class="scale-box" style="width:12px;height:40px"></div>
+      <div class="scale-box" style="width:16px;height:48px"></div>
+      <div class="scale-box" style="width:24px;height:60px"></div>
+      <div class="scale-box" style="width:32px;height:72px"></div>
+      <div class="scale-box" style="width:48px;height:84px">48</div>
+      <div class="scale-box" style="width:64px;height:96px">64</div>
+    </div>
+  </section>
+
+  <!-- ================= COMPONENTES ================= -->
+  <section id="componentes">
+    <div class="sec-head">
+      <p class="eyebrow">Componentes-assinatura</p>
+      <h2>Sete peças carregam o produto</h2>
+      <p>O resto do kit é convencional de propósito — botões, campos e tabelas não precisam ser
+      inventados. Estas sete existem porque nenhum kit genérico resolve o que este sistema exige.</p>
+    </div>
+
+    <div class="comp-grid" style="margin-bottom:16px">
+      <div class="comp">
+        <div class="comp-head"><b>1 · Selo de nível de aprovação</b><span>presente em toda ação proposta</span></div>
+        <div class="comp-body" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+          <span class="lvl lvl-1"><i></i>NÍVEL 1 · AUTOMÁTICO</span>
+          <span class="lvl lvl-2"><i></i>NÍVEL 2 · APROVAÇÃO</span>
+          <span class="lvl lvl-3"><i></i>NÍVEL 3 · OBRIGATÓRIO APROVAR</span>
+          <p class="muted" style="font-size:12.5px;margin-top:4px">O nível 3 nunca perde a cor de alerta,
+          mesmo quando a conta já estiver em Autopilot com guardrails.</p>
+        </div>
+      </div>
+      <div class="comp">
+        <div class="comp-head"><b>2 · Modo de autonomia</b><span>nunca aparece sem o teto de gasto</span></div>
+        <div class="comp-body" style="display:flex;flex-direction:column;gap:16px">
+          <div class="mode">
+            <div class="mode-top">
+              <div class="mode-steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+              <span class="mode-name">Copiloto</span>
+            </div>
+            <span class="mode-cap">teto R$ 100/dia · R$ 3.000/mês · executa 0 ações sozinho</span>
+          </div>
+          <div class="mode">
+            <div class="mode-top">
+              <div class="mode-steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+              <span class="mode-name">Semi-automático</span>
+            </div>
+            <span class="mode-cap">teto R$ 280/dia · máx. 6 mudanças/dia</span>
+          </div>
+          <p class="muted" style="font-size:12.5px">O estado é codificado na forma (passos preenchidos),
+          não só na cor — quem não distingue matiz continua lendo o nível.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp" style="margin-bottom:16px">
+      <div class="comp-head"><b>3 · Deck de KPI com camada de prioridade</b>
+        <span>o tamanho do tile é derivado da prioridade, não do layout</span></div>
+      <div class="comp-body">
+        <div class="kpi-deck">
+          <div class="kpi kpi-t1">
+            <div class="t"><span class="name">Conversão · reservas pagas</span><span class="prio mono">P1</span></div>
+            <div class="v">47</div>
+            <div class="sub"><span class="ok">+12</span> vs. mês anterior · ticket médio R$ 305,96</div>
+          </div>
+          <div class="kpi kpi-t2">
+            <div class="t"><span class="name">CPL</span><span class="prio mono">P2</span></div>
+            <div class="v">R$ 18,40</div>
+            <div class="sub">alvo R$ 25,00 · <span class="ok">26% abaixo do teto</span> · 163 leads</div>
+          </div>
+          <div class="kpi kpi-t3">
+            <div class="t"><span class="name">CPA</span><span class="prio mono">P2</span></div>
+            <div class="v">R$ 63,72</div>
+            <div class="sub">investimento ÷ 47 reservas</div>
+          </div>
+          <div class="kpi kpi-t3">
+            <div class="t"><span class="name">CAC</span><span class="prio mono">P3</span></div>
+            <div class="v">R$ 78,50</div>
+            <div class="sub">inclui funil completo</div>
+          </div>
+          <div class="kpi kpi-t3">
+            <div class="t"><span class="name">Receita · ROAS</span><span class="prio mono">P4–P5</span></div>
+            <div class="v">4,8x</div>
+            <div class="sub">R$ 14.380 sobre R$ 2.995</div>
+          </div>
+          <div class="kpi vanity">
+            <div class="vanity-head">
+              <b>Indicadores de exposição — não decidem campanha</b>
+              <span class="lvl lvl-1" style="font-size:10px;padding:2px 7px"><i></i>P6–P7</span>
+            </div>
+            <div class="vanity-row">
+              <div><span class="vv">1,6%</span><span class="vn">CTR</span></div>
+              <div><span class="vv">R$ 1,12</span><span class="vn">CPC</span></div>
+              <div><span class="vv">R$ 18,90</span><span class="vn">CPM</span></div>
+              <div><span class="vv">128.400</span><span class="vn">Alcance</span></div>
+              <div><span class="vv">6.210</span><span class="vn">Engajamento</span></div>
+              <div><span class="vv">41.900</span><span class="vn">Visualizações</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-grid">
+      <div class="comp">
+        <div class="comp-head"><b>7 · Dados insuficientes</b><span>estado válido, não erro</span></div>
+        <div class="comp-body">
+          <div class="insuf">
+            <b>Não avaliável em nota — material insuficiente</b>
+            <p class="muted" style="font-size:13px">Recebido apenas o roteiro do criativo DE-023. O Video
+            Analyzer não atribui nota sem o vídeo.</p>
+            <ul>
+              <li>Arquivo de vídeo renderizado (ou link processável)</li>
+              <li>Áudio final — a trilha ainda não está definida</li>
+              <li>Objetivo comercial declarado para este criativo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="comp">
+        <div class="comp-head"><b>Medidor de teto</b><span>gasto contra a trava, sempre visível</span></div>
+        <div class="comp-body" style="display:flex;flex-direction:column;gap:20px">
+          <div class="meter">
+            <div class="meter-bar"><div class="meter-fill hot" style="width:98%"></div></div>
+            <div class="meter-lbl"><span>R$ 2.995 gastos</span><span>teto R$ 3.000 · 98%</span></div>
+          </div>
+          <div class="meter">
+            <div class="meter-bar"><div class="meter-fill" style="width:31%"></div></div>
+            <div class="meter-lbl"><span>R$ 1.240 gastos</span><span>teto R$ 4.000 · 31%</span></div>
+          </div>
+          <p class="muted" style="font-size:12.5px">Acima de 85% o medidor vira âmbar e dispara alerta.
+          O teto nunca é ultrapassado sem aprovação humana explícita, em nenhuma fase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROTÓTIPO ================= -->
+  <section id="prototipo">
+    <div class="sec-head">
+      <p class="eyebrow">Protótipo</p>
+      <h2>Cinco telas do console</h2>
+      <p>Todos os números abaixo são ilustrativos, construídos para serem internamente coerentes
+      (R$ 2.995 investidos, 163 leads, 47 reservas, R$ 14.380 de receita). Trocar de cliente troca o
+      acento e o logotipo — a estrutura é a mesma.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-s1" class="tab" role="tab" aria-selected="true"  aria-controls="s1" data-screen="s1">Console multicliente</button>
+      <button id="tab-s2" class="tab" role="tab" aria-selected="false" aria-controls="s2" data-screen="s2">Painel do cliente</button>
+      <button id="tab-s3" class="tab" role="tab" aria-selected="false" aria-controls="s3" data-screen="s3">Fila de aprovações</button>
+      <button id="tab-s4" class="tab" role="tab" aria-selected="false" aria-controls="s4" data-screen="s4">VIDEO SCORE</button>
+      <button id="tab-s5" class="tab" role="tab" aria-selected="false" aria-controls="s5" data-screen="s5">Trilha de auditoria</button>
+    </div>
+
+    <!-- ---------- TELA 1 ---------- -->
+    <div class="screen" id="s1" role="tabpanel" aria-labelledby="tab-s1" tabindex="0">
+      <div class="console">
+        <div class="console-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="urlbar">orbita.app/portfolio</div>
+        </div>
+        <div class="console-body">
+          <aside class="side">
+            <div class="side-cli">
+              <span class="lbl">Operando</span>
+              <div class="pick"><i>OP</i>Todos os clientes<span class="car">▾</span></div>
+            </div>
+            <div class="nav-item on">Portfólio</div>
+            <div class="nav-item">Aprovações<span class="pill">10</span></div>
+            <div class="nav-item">Criativos</div>
+            <div class="nav-item">Auditoria</div>
+            <div class="nav-sep">Operação</div>
+            <div class="nav-item">Onboarding</div>
+            <div class="nav-item">Kernel · v1.4</div>
+          </aside>
+          <div class="main">
+            <div class="main-head">
+              <div>
+                <h3>Portfólio</h3>
+                <p class="sub">5 contas ativas · janela de 30 dias · atualizado 09:12</p>
+              </div>
+              <div class="right">
+                <div class="meter" style="min-width:210px">
+                  <div class="meter-bar"><div class="meter-fill" style="width:57%"></div></div>
+                  <div class="meter-lbl"><span>R$ 13.335 sob gestão</span><span>teto agregado R$ 23.500</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+              <div class="alert alert-warn">
+                <span class="ic" aria-hidden="true">!</span>
+                <span><b>Drone Experience atingiu 98% do teto mensal.</b> Restam R$ 5 e 2 dias de janela.
+                O sistema pausará a veiculação ao atingir 100% — retomar exige aprovação de nível 3.</span>
+              </div>
+              <div class="alert alert-crit">
+                <span class="ic" aria-hidden="true">!!</span>
+                <span><b>Clínica Aurora está em categoria de anúncio restrita (saúde).</b> Toda copy passa
+                por checagem de política antes de subir. 2 criativos aguardam revisão manual.</span>
+              </div>
+            </div>
+
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr><th>Cliente</th><th>Modo</th><th>Gasto · teto</th><th>CPL · alvo</th>
+                      <th>Conversões</th><th>Pendentes</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="cli"><i style="background:var(--series-1)">DE</i>Drone Experience</div></td>
+                    <td><div class="mode-steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                        <span style="font-size:11.5px;color:var(--text-2)">Copiloto</span></td>
+                    <td class="num"><div class="meter" style="min-width:130px">
+                        <div class="meter-bar"><div class="meter-fill hot" style="width:98%"></div></div>
+                        <div class="meter-lbl"><span>R$ 2.995</span><span>R$ 3.000</span></div></div></td>
+                    <td class="num">R$ 18,40 <span class="ok">· alvo 25,00</span></td>
+                    <td class="num">47</td>
+                    <td><span class="lvl lvl-2" aria-label="3 pendentes · maior nível 2, aprovação"><i></i>3</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cli"><i style="background:var(--series-2)">VA</i>Voo Alto Turismo</div></td>
+                    <td><div class="mode-steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                        <span style="font-size:11.5px;color:var(--text-2)">Semi-automático</span></td>
+                    <td class="num"><div class="meter" style="min-width:130px">
+                        <div class="meter-bar"><div class="meter-fill" style="width:64%"></div></div>
+                        <div class="meter-lbl"><span>R$ 5.120</span><span>R$ 8.000</span></div></div></td>
+                    <td class="num">R$ 31,10 <span class="bad">· alvo 28,00</span></td>
+                    <td class="num">164</td>
+                    <td><span class="lvl lvl-2" aria-label="1 pendente · nível 2, aprovação"><i></i>1</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cli"><i style="background:var(--series-3)">VI</i>Vista Imóveis</div></td>
+                    <td><div class="mode-steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                        <span style="font-size:11.5px;color:var(--text-2)">Copiloto</span></td>
+                    <td class="num"><div class="meter" style="min-width:130px">
+                        <div class="meter-bar"><div class="meter-fill" style="width:31%"></div></div>
+                        <div class="meter-lbl"><span>R$ 1.240</span><span>R$ 4.000</span></div></div></td>
+                    <td class="num">R$ 96,00 <span class="warn">· alvo 90,00</span></td>
+                    <td class="num">13</td>
+                    <td><span class="lvl lvl-2" aria-label="2 pendentes · maior nível 2, aprovação"><i></i>2</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cli"><i style="background:var(--series-4)">CA</i>Clínica Aurora</div></td>
+                    <td><div class="mode-steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                        <span style="font-size:11.5px;color:var(--text-2)">Copiloto</span></td>
+                    <td class="num"><div class="meter" style="min-width:130px">
+                        <div class="meter-bar"><div class="meter-fill" style="width:66%"></div></div>
+                        <div class="meter-lbl"><span>R$ 3.980</span><span>R$ 6.000</span></div></div></td>
+                    <td class="num">R$ 44,20 <span class="bad">· alvo 40,00</span></td>
+                    <td class="num">90</td>
+                    <td><span class="lvl lvl-3" aria-label="4 pendentes · maior nível 3, obrigatório aprovar"><i></i>4</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="cli"><i style="background:var(--text-3)">CL</i>Casa do Lago Eventos</div></td>
+                    <td><div class="mode-steps"><i class="on"></i><i></i><i></i><i></i></div>
+                        <span style="font-size:11.5px;color:var(--text-2)">Pré-copiloto</span></td>
+                    <td class="num muted">— sem veiculação</td>
+                    <td class="num muted">baseline em coleta · dia 3/5</td>
+                    <td class="num muted">—</td>
+                    <td class="muted">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted" style="font-size:12.5px;margin-top:12px">Todo cliente novo entra em
+            Pré-copiloto e sobe para Copiloto no dia 5. A maturidade da operação não transfere maturidade
+            para a conta de anúncios do cliente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TELA 2 ---------- -->
+    <div class="screen" id="s2" role="tabpanel" aria-labelledby="tab-s2" tabindex="0" hidden>
+      <div class="console">
+        <div class="console-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="urlbar">orbita.app/drone-experience/painel</div>
+        </div>
+        <div class="console-body">
+          <aside class="side">
+            <div class="side-cli">
+              <span class="lbl">Cliente</span>
+              <div class="pick"><i>DE</i>Drone Experience<span class="car">▾</span></div>
+            </div>
+            <div class="nav-item on">Painel</div>
+            <div class="nav-item">Aprovações<span class="pill">3</span></div>
+            <div class="nav-item">Campanhas</div>
+            <div class="nav-item">Criativos</div>
+            <div class="nav-item">Auditoria</div>
+            <div class="nav-sep">Client Pack</div>
+            <div class="nav-item">Ofertas · 4</div>
+            <div class="nav-item">Metas e teto</div>
+          </aside>
+          <div class="main">
+            <div class="main-head">
+              <div>
+                <h3>Painel · últimos 30 dias</h3>
+                <p class="sub">Meta Ads R$ 1.842 · Google Ads R$ 861 · Testes R$ 292</p>
+              </div>
+              <div class="right">
+                <div class="mode">
+                  <div class="mode-top">
+                    <div class="mode-steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                    <span class="mode-name">Copiloto</span>
+                  </div>
+                  <span class="mode-cap">teto R$ 100/dia · R$ 3.000/mês</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-deck" style="margin-bottom:18px">
+              <div class="kpi kpi-t1">
+                <div class="t"><span class="name">Conversão · reservas pagas</span><span class="prio mono">P1</span></div>
+                <div class="v">47</div>
+                <div class="sub"><span class="ok">+12</span> vs. mês anterior · ticket médio R$ 305,96</div>
+              </div>
+              <div class="kpi kpi-t2">
+                <div class="t"><span class="name">CPL</span><span class="prio mono">P2</span></div>
+                <div class="v">R$ 18,40</div>
+                <div class="sub">alvo R$ 25,00 · <span class="ok">26% abaixo do teto</span> · 163 leads</div>
+              </div>
+              <div class="kpi kpi-t3">
+                <div class="t"><span class="name">CPA</span><span class="prio mono">P2</span></div>
+                <div class="v">R$ 63,72</div>
+                <div class="sub">29% dos leads viram reserva</div>
+              </div>
+              <div class="kpi kpi-t3">
+                <div class="t"><span class="name">CAC</span><span class="prio mono">P3</span></div>
+                <div class="v">R$ 78,50</div>
+                <div class="sub">funil completo</div>
+              </div>
+              <div class="kpi kpi-t3">
+                <div class="t"><span class="name">Receita · ROAS</span><span class="prio mono">P4–P5</span></div>
+                <div class="v">4,8x</div>
+                <div class="sub">R$ 14.380 sobre R$ 2.995</div>
+              </div>
+              <div class="kpi vanity">
+                <div class="vanity-head">
+                  <b>Indicadores de exposição — não decidem campanha</b>
+                </div>
+                <div class="vanity-row">
+                  <div><span class="vv">1,6%</span><span class="vn">CTR</span></div>
+                  <div><span class="vv">R$ 1,12</span><span class="vn">CPC</span></div>
+                  <div><span class="vv">R$ 18,90</span><span class="vn">CPM</span></div>
+                  <div><span class="vv">128.400</span><span class="vn">Alcance</span></div>
+                  <div><span class="vv">6.210</span><span class="vn">Engajamento</span></div>
+                  <div><span class="vv">41.900</span><span class="vn">Visualizações</span></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="eyebrow" style="margin-bottom:10px">Ação recomendada agora</p>
+            <div class="dec">
+              <div class="dec-top">
+                <span class="mono agent">gerente-marketing</span>
+                <span class="ttl">Trocar o criativo DE-009 por DE-021 no conjunto "Voo Panorâmico"</span>
+                <span class="lvl lvl-2"><i></i>NÍVEL 2 · APROVAÇÃO</span>
+              </div>
+              <div class="dec-fields">
+                <div class="df wide"><div class="k">Diagnóstico</div><div class="val">CPL do conjunto subiu
+                  para R$ 41,20 nos últimos 7 dias — 65% acima do alvo. Frequência em 3,8 e CTR caiu de
+                  1,9% para 0,8% desde 22/08.</div></div>
+                <div class="df wide"><div class="k">Estratégia</div><div class="val">Fadiga de criativo, não
+                  de público: o mesmo público converteu a R$ 19,80 com o DE-014 até 21/08.</div></div>
+                <div class="df"><div class="k">Ação</div><div class="val">Pausar DE-009 e subir DE-021 no
+                  mesmo conjunto.</div></div>
+                <div class="df money"><div class="k">Orçamento</div><div class="val">R$ 60/dia — sem
+                  alteração</div></div>
+                <div class="df"><div class="k">Público</div><div class="val">Sem alteração · Lookalike 1%
+                  compradores 180d</div></div>
+                <div class="df"><div class="k">Criativo</div><div class="val">DE-021 · 9:16 · 22s ·
+                  VIDEO SCORE 84</div></div>
+                <div class="df"><div class="k">CTA</div><div class="val">"Reservar voo"</div></div>
+                <div class="df money"><div class="k">KPI principal</div><div class="val">CPL ≤ R$ 25 em 5
+                  dias</div></div>
+                <div class="df wide"><div class="k">Risco</div><div class="val">Reinício de aprendizado do
+                  conjunto. Baixo — a troca acontece dentro do conjunto existente, sem mexer em orçamento
+                  nem em segmentação.</div></div>
+                <div class="df wide"><div class="k">Próximo passo</div><div class="val">Diretor/CMO aprova →
+                  meta-ads executa → analista reavalia em 5 dias.</div></div>
+              </div>
+              <div class="dec-actions">
+                <button class="btn btn-primary" type="button">Aprovar e executar</button>
+                <button class="btn" type="button">Recusar com justificativa</button>
+                <span class="hint">Proposta há 2h · expira em 22h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TELA 3 ---------- -->
+    <div class="screen" id="s3" role="tabpanel" aria-labelledby="tab-s3" tabindex="0" hidden>
+      <div class="console">
+        <div class="console-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="urlbar">orbita.app/drone-experience/aprovacoes</div>
+        </div>
+        <div class="console-body">
+          <aside class="side">
+            <div class="side-cli">
+              <span class="lbl">Cliente</span>
+              <div class="pick"><i>DE</i>Drone Experience<span class="car">▾</span></div>
+            </div>
+            <div class="nav-item">Painel</div>
+            <div class="nav-item on">Aprovações<span class="pill">3</span></div>
+            <div class="nav-item">Campanhas</div>
+            <div class="nav-item">Criativos</div>
+            <div class="nav-item">Auditoria</div>
+          </aside>
+          <div class="main">
+            <div class="main-head">
+              <div>
+                <h3>Fila de aprovações</h3>
+                <p class="sub">3 aguardando · 12 executadas automaticamente nas últimas 24h</p>
+              </div>
+            </div>
+
+            <div class="dec" style="margin-bottom:14px">
+              <div class="dec-top">
+                <span class="mono agent">diretor-cmo</span>
+                <span class="ttl">Aumentar o investimento mensal de R$ 3.000 para R$ 7.500</span>
+                <span class="lvl lvl-3"><i></i>NÍVEL 3 · OBRIGATÓRIO APROVAR</span>
+              </div>
+              <div class="dec-fields">
+                <div class="df wide"><div class="k">Diagnóstico</div><div class="val">O teto de R$ 3.000 foi
+                  atingido no dia 28 com CPL 26% abaixo do alvo e ROAS 4,8x. A conta está sendo limitada por
+                  orçamento, não por desempenho.</div></div>
+                <div class="df money"><div class="k">Orçamento proposto</div><div class="val">R$ 7.500/mês
+                  (+150%)</div></div>
+                <div class="df money"><div class="k">Ritmo de aumento</div><div class="val">+25% por semana
+                  — 4 semanas até o teto novo</div></div>
+                <div class="df wide"><div class="k">Risco</div><div class="val">Salto de 150% em conta ainda
+                  em Copiloto pode elevar o CPL antes de estabilizar, e mudanças bruscas em conta jovem
+                  pesam no período de confiança da Meta. Por isso a proposta é escalonada, e não imediata.</div></div>
+                <div class="df wide"><div class="k">Próximo passo</div><div class="val">Aprovação humana
+                  explícita. Sem ela, nada é executado — nem em Autopilot.</div></div>
+              </div>
+              <div class="dec-actions">
+                <button class="btn btn-primary" type="button">Aprovar aumento escalonado</button>
+                <button class="btn" type="button">Aprovar valor menor</button>
+                <button class="btn" type="button">Recusar com justificativa</button>
+                <span class="hint">Exige assinatura do responsável</span>
+              </div>
+            </div>
+
+            <div class="dec" style="margin-bottom:14px">
+              <div class="dec-top">
+                <span class="mono agent">gerente-marketing</span>
+                <span class="ttl">Trocar o criativo DE-009 por DE-021 no conjunto "Voo Panorâmico"</span>
+                <span class="lvl lvl-2"><i></i>NÍVEL 2 · APROVAÇÃO</span>
+              </div>
+              <div class="dec-actions" style="border-top:0">
+                <button class="btn btn-primary" type="button">Aprovar e executar</button>
+                <button class="btn" type="button">Ver decisão completa</button>
+                <span class="hint">CPL R$ 41,20 · alvo R$ 25,00 · frequência 3,8</span>
+              </div>
+            </div>
+
+            <div class="dec" style="margin-bottom:22px">
+              <div class="dec-top">
+                <span class="mono agent">google-ads</span>
+                <span class="ttl">Adicionar 14 palavras negativas ao grupo "Filmagem aérea"</span>
+                <span class="lvl lvl-2"><i></i>NÍVEL 2 · APROVAÇÃO</span>
+              </div>
+              <div class="dec-actions" style="border-top:0">
+                <button class="btn btn-primary" type="button">Aprovar e executar</button>
+                <button class="btn" type="button">Ver decisão completa</button>
+                <span class="hint">"curso de drone", "drone barato", "conserto" · 31% do gasto sem conversão</span>
+              </div>
+            </div>
+
+            <p class="eyebrow" style="margin-bottom:10px">Executadas sem aprovação · nível 1</p>
+            <div class="log">
+              <div class="log-row">
+                <span class="ts">29/08 · 09:12</span><span class="ag">analista-marketing</span>
+                <span>Relatório semanal de performance gerado</span>
+                <span class="lvl lvl-1"><i></i>AUTOMÁTICO</span>
+              </div>
+              <div class="log-row">
+                <span class="ts">29/08 · 08:40</span><span class="ag">video-analyzer</span>
+                <span>VIDEO SCORE calculado para DE-021 e DE-022</span>
+                <span class="lvl lvl-1"><i></i>AUTOMÁTICO</span>
+              </div>
+              <div class="log-row">
+                <span class="ts">28/08 · 19:05</span><span class="ag">meta-ads</span>
+                <span>3 variações de copy escritas para a oferta "Voo Panorâmico"</span>
+                <span class="lvl lvl-1"><i></i>AUTOMÁTICO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TELA 4 ---------- -->
+    <div class="screen" id="s4" role="tabpanel" aria-labelledby="tab-s4" tabindex="0" hidden>
+      <div class="console">
+        <div class="console-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="urlbar">orbita.app/drone-experience/criativos/DE-021</div>
+        </div>
+        <div class="console-body">
+          <aside class="side">
+            <div class="side-cli">
+              <span class="lbl">Cliente</span>
+              <div class="pick"><i>DE</i>Drone Experience<span class="car">▾</span></div>
+            </div>
+            <div class="nav-item">Painel</div>
+            <div class="nav-item">Aprovações<span class="pill">3</span></div>
+            <div class="nav-item">Campanhas</div>
+            <div class="nav-item on">Criativos</div>
+            <div class="nav-item">Auditoria</div>
+            <div class="nav-sep">Pesos do vertical</div>
+            <div class="nav-item">Agência · conteúdo multi-nicho</div>
+          </aside>
+          <div class="main">
+            <div class="main-head">
+              <div>
+                <h3>DE-021 · "Sobrevoo da enseada"</h3>
+                <p class="sub">Vertical 9:16 · 22s · recebido em 28/08 · material completo</p>
+              </div>
+              <div class="right"><span class="lvl lvl-1"><i></i>APTO PARA TESTE PAGO</span></div>
+            </div>
+
+            <div class="vs" style="margin-bottom:22px">
+              <div class="vs-score">
+                <div class="vs-final">84<sup>/100</sup></div>
+                <div class="eyebrow" style="margin-top:6px">Nota final</div>
+                <div class="vs-split">
+                  <div><b>88</b><span>Técnica</span></div>
+                  <div><b>82</b><span>Marketing</span></div>
+                </div>
+                <div class="vs-weights">peso 30% · 70%</div>
+              </div>
+              <div>
+                <div class="crit-group">
+                  <b>Critérios técnicos · 1–3</b>
+                  <div class="crit"><span>Qualidade técnica</span><span class="crit-bar"><i style="width:92%"></i></span><span class="n">92</span></div>
+                  <div class="crit"><span>Enquadramento</span><span class="crit-bar"><i style="width:88%"></i></span><span class="n">88</span></div>
+                  <div class="crit"><span>Áudio</span><span class="crit-bar"><i style="width:79%"></i></span><span class="n">79</span></div>
+                </div>
+                <div class="crit-group">
+                  <b>Critérios comerciais · 4–10</b>
+                  <div class="crit"><span>Gancho</span><span class="crit-bar"><i style="width:90%"></i></span><span class="n">90</span></div>
+                  <div class="crit"><span>Retenção</span><span class="crit-bar"><i style="width:81%"></i></span><span class="n">81</span></div>
+                  <div class="crit"><span>Mensagem</span><span class="crit-bar"><i style="width:84%"></i></span><span class="n">84</span></div>
+                  <div class="crit"><span>Oferta</span><span class="crit-bar"><i class="low" style="width:72%"></i></span><span class="n">72</span></div>
+                  <div class="crit"><span>CTA</span><span class="crit-bar"><i class="low" style="width:68%"></i></span><span class="n">68</span></div>
+                  <div class="crit"><span>Conversão</span><span class="crit-bar"><i style="width:76%"></i></span><span class="n">76</span></div>
+                  <div class="crit"><span>Viral</span><span class="crit-bar"><i style="width:88%"></i></span><span class="n">88</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="comp-grid">
+              <div class="comp">
+                <div class="comp-head"><b>Correções, em ordem de prioridade comercial</b></div>
+                <div class="comp-body">
+                  <div class="trail" style="flex-direction:column;gap:0">
+                    <div class="tstep" role="button" tabindex="0" aria-label="Abrir dado de origem do critério CTA" style="border-radius:8px 8px 0 0;border-right:1px solid var(--line)">
+                      <span class="num">01 · CTA 68</span>
+                      <div class="what">Inserir o CTA em texto na tela a partir do segundo 16, não só na
+                      locução. Hoje a ação depende do áudio ligado.</div>
+                    </div>
+                    <div class="tstep" role="button" tabindex="0" aria-label="Abrir dado de origem do critério Oferta" style="border-top:0;border-right:1px solid var(--line)">
+                      <span class="num">02 · Oferta 72</span>
+                      <div class="what">Dizer o que está incluso e o preço de entrada. O vídeo vende a
+                      sensação, não o pacote.</div>
+                    </div>
+                    <div class="tstep" role="button" tabindex="0" aria-label="Abrir dado de origem do critério Áudio" style="border-top:0;border-radius:0 0 8px 8px;border-right:1px solid var(--line)">
+                      <span class="num">03 · Áudio 79</span>
+                      <div class="what">Ruído de vento nos segundos 4–7. Corrigível na edição, sem regravar.</div>
+                    </div>
+                  </div>
+                  <p class="muted" style="font-size:12.5px;margin-top:12px">Viral 88 é o critério mais alto
+                  do bloco comercial e <b>não</b> puxa a nota final para cima: bônus, nunca substituto de
+                  conversão.</p>
+                </div>
+              </div>
+              <div class="comp">
+                <div class="comp-head"><b>Motor de conteúdo</b><span>resumo</span></div>
+                <div class="comp-body" style="display:flex;flex-direction:column;gap:11px;font-size:13px">
+                  <div><span class="eyebrow">Por que funciona</span><p class="muted">Gancho de sobrevoo nos
+                  primeiros 2s entrega a promessa antes de qualquer texto.</p></div>
+                  <div><span class="eyebrow">Por que pode não funcionar</span><p class="muted">Encanta e não
+                  pede ação — risco clássico de alcance alto com reserva baixa.</p></div>
+                  <div><span class="eyebrow">Quem tem mais chance de comprar</span><p class="muted">Casais
+                  25–44 planejando viagem em até 30 dias, num raio de 150 km.</p></div>
+                  <div><span class="eyebrow">Objetivo e uso</span><p class="muted">Conversão · orgânico e
+                  anúncio · CTA "Reservar voo" com a oferta de entrada.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TELA 5 ---------- -->
+    <div class="screen" id="s5" role="tabpanel" aria-labelledby="tab-s5" tabindex="0" hidden>
+      <div class="console">
+        <div class="console-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="urlbar">orbita.app/drone-experience/auditoria</div>
+        </div>
+        <div class="console-body">
+          <aside class="side">
+            <div class="side-cli">
+              <span class="lbl">Cliente</span>
+              <div class="pick"><i>DE</i>Drone Experience<span class="car">▾</span></div>
+            </div>
+            <div class="nav-item">Painel</div>
+            <div class="nav-item">Aprovações<span class="pill">3</span></div>
+            <div class="nav-item">Campanhas</div>
+            <div class="nav-item">Criativos</div>
+            <div class="nav-item on">Auditoria</div>
+          </aside>
+          <div class="main">
+            <div class="main-head">
+              <div>
+                <h3>Trilha de auditoria</h3>
+                <p class="sub">Ciclo #47 · aberto em 29/08 07:00 · toda ação com o dado que a originou</p>
+              </div>
+            </div>
+
+            <p class="eyebrow" style="margin-bottom:10px">Ciclo de agentes</p>
+            <div class="trail" style="margin-bottom:22px">
+              <div class="tstep" role="button" tabindex="0" aria-label="Abrir dado de origem · passo 1 · analista-marketing">
+                <span class="num">01</span><div class="who">analista-marketing</div>
+                <div class="what">Detectou CPL 65% acima do alvo com CTR em queda.</div>
+                <div class="when">07:04 · 7 dias de janela</div>
+              </div>
+              <div class="tstep" role="button" tabindex="0" aria-label="Abrir dado de origem · passo 2 · video-analyzer">
+                <span class="num">02</span><div class="who">video-analyzer</div>
+                <div class="what">DE-009 reavaliado: 61. DE-021 pontuou 84.</div>
+                <div class="when">08:40 · material completo</div>
+              </div>
+              <div class="tstep" role="button" tabindex="0" aria-label="Abrir dado de origem · passo 3 · gerente-marketing">
+                <span class="num">03</span><div class="who">gerente-marketing</div>
+                <div class="what">Hipótese de fadiga de criativo. Plano de troca sem mexer em verba.</div>
+                <div class="when">09:02 · nível 2</div>
+              </div>
+              <div class="tstep" role="button" tabindex="0" aria-label="Abrir dado de origem · passo 4 · diretor-cmo">
+                <span class="num">04</span><div class="who">diretor-cmo</div>
+                <div class="what">Validou e enviou para aprovação humana.</div>
+                <div class="when">09:10 · aguardando</div>
+              </div>
+              <div class="tstep" aria-label="Passo 5 · meta-ads · bloqueado, nada executado">
+                <span class="num">05</span><div class="who">meta-ads</div>
+                <div class="what">Bloqueado até a aprovação. Nada foi executado.</div>
+                <div class="when">—</div>
+              </div>
+            </div>
+
+            <p class="eyebrow" style="margin-bottom:10px">Log · 29/08</p>
+            <div class="log">
+              <div class="log-row">
+                <span class="ts">09:10</span><span class="ag">diretor-cmo</span>
+                <span>Decisão submetida a aprovação humana
+                  <span class="why">— ação de nível 2 em conta operando em Copiloto</span></span>
+                <span class="lvl lvl-2"><i></i>NÍVEL 2</span>
+              </div>
+              <div class="log-row">
+                <span class="ts">09:02</span><span class="ag">gerente-marketing</span>
+                <span>Plano de troca de criativo redigido
+                  <span class="why">— base: CPL R$ 41,20 vs. R$ 19,80 do DE-014 até 21/08</span></span>
+                <span class="lvl lvl-1"><i></i>NÍVEL 1</span>
+              </div>
+              <div class="log-row">
+                <span class="ts">08:40</span><span class="ag">video-analyzer</span>
+                <span>DE-021 avaliado · nota final 84
+                  <span class="why">— pesos do vertical agência/conteúdo multi-nicho</span></span>
+                <span class="lvl lvl-1"><i></i>NÍVEL 1</span>
+              </div>
+              <div class="log-row">
+                <span class="ts">08:12</span><span class="ag">sistema</span>
+                <span>Alerta de teto: 98% do orçamento mensal consumido
+                  <span class="why">— R$ 2.995 de R$ 3.000, 2 dias restantes</span></span>
+                <span class="lvl lvl-3"><i></i>ALERTA</span>
+              </div>
+              <div class="log-row">
+                <span class="ts">07:04</span><span class="ag">analista-marketing</span>
+                <span>Anomalia detectada no conjunto "Voo Panorâmico"
+                  <span class="why">— frequência 3,8 e CTR de 1,9% para 0,8% desde 22/08</span></span>
+                <span class="lvl lvl-1"><i></i>NÍVEL 1</span>
+              </div>
+            </div>
+            <p class="muted" style="font-size:12.5px;margin-top:12px">Cada linha guarda o quê, quando, por
+            quê e qual dado gerou a decisão — o requisito de log do documento de governança, renderizado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPANSÃO ================= -->
+  <section id="expansao">
+    <div class="sec-head">
+      <p class="eyebrow">Expansão</p>
+      <h2>Kernel único, Client Pack por cliente</h2>
+      <p>Hoje o conhecimento da Drone Experience está fundido dentro dos prompts dos seis agentes —
+      cerca de 30 menções ao cliente espalhadas pelo sistema. É isso, e só isso, que impede o segundo
+      cliente. Plano completo em <span class="mono">docs/08-expansao-multicliente.md</span>.</p>
+    </div>
+
+    <div class="split" style="margin-bottom:24px">
+      <div class="stack kernel">
+        <h3>Kernel</h3>
+        <p class="cap">Versionado, um só, igual para todos os clientes.</p>
+        <ul>
+          <li>10 regras do sistema</li>
+          <li>prioridade de KPI 1→7</li>
+          <li>3 níveis de aprovação</li>
+          <li>fases de autonomia</li>
+          <li>formato de decisão padrão</li>
+          <li>6 agentes parametrizados</li>
+          <li>design system Órbita</li>
+        </ul>
+      </div>
+      <div class="stack pack">
+        <h3>Client Pack</h3>
+        <p class="cap">Um por cliente. É o único lugar onde especificidade pode existir.</p>
+        <ul>
+          <li>cliente.yaml — nicho, praça, ICP</li>
+          <li>ofertas.yaml — pacotes, ticket, margem</li>
+          <li>metas.yaml — CPL alvo, ROAS, teto</li>
+          <li>publicos.yaml — personalizados, lookalikes</li>
+          <li>criativos/ — acervo e histórico de score</li>
+          <li>pesos-video.yaml — pesos do vertical</li>
+          <li>marca.css — --ob-accent e logotipo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lock-note" style="border-left-color:var(--accent);margin-bottom:30px">
+      <span class="mono" aria-hidden="true">→</span>
+      <span><b>Proibição de fork.</b> Se um cliente pede algo que exigiria editar o Kernel, ou é melhoria
+      que vale para todos (entra no Kernel, versionada, com deploy canário em uma conta antes de todas),
+      ou é especificidade dele (entra no Client Pack). Um fork por cliente é o que mata a margem da
+      operação — e é o erro mais fácil de cometer no cliente número três.</span>
+    </div>
+
+    <p class="eyebrow" style="margin-bottom:12px">Onboarding · meta de 5 dias úteis por cliente</p>
+    <div class="steps">
+      <div class="step"><span class="d">DIA 1</span><b>Acessos e teto</b>
+        <p>Business Manager, conta de anúncios, GBP. Teto de gasto assinado antes de qualquer conexão.</p></div>
+      <div class="step"><span class="d">DIA 2</span><b>Client Pack</b>
+        <p>Oferta, ICP, metas e — a pergunta que mais muda tudo — qual evento conta como conversão.</p></div>
+      <div class="step"><span class="d">DIA 3</span><b>Baseline</b>
+        <p>Histórico importado, primeiro relatório de baseline gerado. Ainda em modo leitura.</p></div>
+      <div class="step"><span class="d">DIA 4</span><b>Acervo ranqueado</b>
+        <p>VIDEO SCORE de todo o acervo com os pesos do vertical. Criativos aptos identificados.</p></div>
+      <div class="step"><span class="d">DIA 5</span><b>Copiloto no ar</b>
+        <p>Marca aplicada, primeira fila de aprovações rodando. Nunca acima de Copiloto no dia 5.</p></div>
+    </div>
+
+    <div class="cards" style="margin-top:26px">
+      <div class="card">
+        <h3>O que varia por vertical</h3>
+        <p>Só três coisas: os <b>pesos do VIDEO SCORE</b> (turismo premia gancho; serviço de alto ticket
+        premia oferta e CTA), o <b>balanço de canal</b> (criar demanda × capturar demanda) e a
+        <b>definição de conversão</b>. O resto é o mesmo motor.</p>
+      </div>
+      <div class="card">
+        <h3>O gargalo real não é o custo</h3>
+        <p>A camada de automação custa dezenas a poucas centenas de reais por cliente e não escala
+        linearmente. O que não escala sozinho é o tempo humano em aprovação, curadoria e relacionamento
+        — por isso a fila de aprovações é a tela mais trabalhada deste protótipo, e não o dashboard.</p>
+      </div>
+      <div class="card">
+        <h3>Quatro decisões pendentes</h3>
+        <p>Formato de venda dos clientes 2–5 (serviço assistido ou white-label); vertical do segundo
+        cliente; nome definitivo da plataforma — "Órbita" é proposta, não decisão; e quem opera a fila de
+        aprovações no modelo white-label.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fnote">
+      <span>Órbita v0.1 · design system e protótipo · dados ilustrativos e internamente coerentes</span>
+      <span class="mono">design/tokens.css · docs/07-design-system.md · docs/08-expansao-multicliente.md</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ CONSELHO: CHAT GLOBAL (disponível em qualquer uma das 5 telas) ============ -->
+<button id="council-fab" class="council-fab" type="button" aria-haspopup="dialog" aria-expanded="false"
+        aria-controls="council-drawer" aria-label="Abrir chat do Conselho">
+  <span aria-hidden="true">🏛️</span>
+  <span class="council-fab-label" aria-hidden="true">Conselho</span>
+</button>
+
+<div id="council-drawer" class="council-drawer" role="dialog" aria-modal="false" aria-label="Chat do Conselho" hidden>
+  <div class="council-head">
+    <div>
+      <p class="eyebrow">Conselho · disponível em qualquer tela</p>
+      <h3>Pergunte sobre o projeto</h3>
+    </div>
+    <button id="council-close" class="council-close" type="button" aria-label="Fechar chat do Conselho">✕</button>
+  </div>
+
+  <div id="council-log" class="council-log" role="log" aria-live="polite">
+    <div class="council-msg council-msg-user">
+      <p>Vale conectar o Google Ads agora ou só depois da Fase 1 com Meta?</p>
+    </div>
+
+    <div class="council-msg council-msg-bot">
+      <div class="council-report">
+        <div class="council-report-head"><span aria-hidden="true">⚔️</span>Contrário</div>
+        <p>Abrir dois canais ao mesmo tempo dobra a superfície de erro antes de existir uma única fonte de
+        dado validada — se o teto de gasto for mal calibrado, não dá para saber qual canal causou.</p>
+      </div>
+      <div class="council-report">
+        <div class="council-report-head"><span aria-hidden="true">🔬</span>Primeiros princípios</div>
+        <p>Fato atômico: nenhum canal está conectado ainda. A pergunta real não é "qual canal", é "qual
+        canal valida o diagnóstico mais rápido com menos risco".</p>
+      </div>
+      <div class="council-report">
+        <div class="council-report-head"><span aria-hidden="true">🚀</span>Expansionista</div>
+        <p>Conectar Google Ads já, em modo só-leitura, evita um segundo ciclo de setup depois — o custo
+        marginal de conectar agora é baixo comparado a fazer isso duas vezes.</p>
+      </div>
+      <div class="council-report">
+        <div class="council-report-head"><span aria-hidden="true">👁️</span>Outsider</div>
+        <p>Uma agência que já tem 1.000+ Reels publicados e prova social forte no Instagram
+        começar a otimização pela busca paga, e não pelo feed onde o portfólio já existe, é uma
+        escolha estranha à primeira vista.</p>
+      </div>
+      <div class="council-report">
+        <div class="council-report-head"><span aria-hidden="true">⚡</span>Executor</div>
+        <p>Siga <code>docs/05-conexao-apis-passo-a-passo.md</code>, Parte A, e conecte só o Meta hoje.</p>
+      </div>
+      <div class="council-report council-verdict">
+        <div class="council-report-head"><span aria-hidden="true">🏆</span>Veredicto</div>
+        <p><b>Conectar Meta primeiro.</b> É onde o ativo criativo (vídeo) já existe e a hipótese de canal é
+        mais forte. Google Ads entra na Fase 1 só depois do primeiro diagnóstico do Meta.</p>
+      </div>
+    </div>
+  </div>
+
+  <form id="council-form" class="council-form">
+    <label class="sr-only" for="council-input">Pergunte algo ao Conselho</label>
+    <input id="council-input" type="text" placeholder="Pergunte algo sobre o projeto…" autocomplete="off">
+    <button type="submit" class="council-send" aria-label="Enviar pergunta">➤</button>
+  </form>
+  <p class="council-foot">Protótipo estático · resposta de exemplo acima. Implementação real em
+  <span class="mono">conselho/</span> + <span class="mono">.claude/agents/conselho-*</span>.</p>
+</div>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){
+        var on = (t === tab);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        var screen = document.getElementById(t.dataset.screen);
+        if (screen) screen.hidden = !on;
+      });
+    });
+  });
+})();
+
+(function(){
+  var fab = document.getElementById('council-fab');
+  var drawer = document.getElementById('council-drawer');
+  var closeBtn = document.getElementById('council-close');
+  var form = document.getElementById('council-form');
+  var input = document.getElementById('council-input');
+  var log = document.getElementById('council-log');
+
+  function abrir(){
+    drawer.hidden = false;
+    fab.setAttribute('aria-expanded', 'true');
+    input.focus();
+  }
+  function fechar(){
+    drawer.hidden = true;
+    fab.setAttribute('aria-expanded', 'false');
+    fab.focus();
+  }
+
+  fab.addEventListener('click', function(){
+    if (drawer.hidden) { abrir(); } else { fechar(); }
+  });
+  closeBtn.addEventListener('click', fechar);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !drawer.hidden) fechar();
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var texto = input.value.trim();
+    if (!texto) return;
+
+    var msgUsuario = document.createElement('div');
+    msgUsuario.className = 'council-msg council-msg-user';
+    var p1 = document.createElement('p');
+    p1.textContent = texto;
+    msgUsuario.appendChild(p1);
+    log.appendChild(msgUsuario);
+    input.value = '';
+
+    var msgBot = document.createElement('div');
+    msgBot.className = 'council-msg council-msg-bot';
+    var relatorio = document.createElement('div');
+    relatorio.className = 'council-report';
+    var p2 = document.createElement('p');
+    p2.className = 'muted';
+    p2.innerHTML = 'Protótipo estático — aqui entraria a chamada real aos 6 agentes de ' +
+      '<span class="mono">.claude/agents/conselho-*</span>, fundamentados em ' +
+      '<span class="mono">conselho/base-de-conhecimento/</span>.';
+    relatorio.appendChild(p2);
+    msgBot.appendChild(relatorio);
+    log.appendChild(msgBot);
+
+    log.scrollTop = log.scrollHeight;
+  });
+})();
+</script>
+</body>
+</html>

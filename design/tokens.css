@@ -1,0 +1,131 @@
+/* ============================================================
+   ÓRBITA — Design Tokens v0.1
+   Plataforma de operação de marketing assistido por IA.
+   Linguagem visual: painel de instrumentos (cockpit).
+   Dark-first: o console opera em ambiente escuro; o tema claro
+   existe para relatórios, apresentações e impressão.
+   ------------------------------------------------------------
+   White-label: um cliente novo troca APENAS o bloco
+   [ Camada de marca ] no fim deste arquivo. Nenhum token
+   semântico (advisory/caution/warning) pode ser sobrescrito
+   por marca — eles carregam significado de governança.
+   ============================================================ */
+
+:root {
+  /* ---- Superfícies e traços (tema claro = padrão do :root) ---- */
+  --ob-bg:            #EDF1F3;
+  --ob-surface:       #FFFFFF;
+  --ob-surface-2:     #F4F7F8;
+  --ob-surface-sunk:  #E6ECEF;
+  --ob-line:          #DAE2E6;
+  --ob-line-strong:   #BCC9CF;
+
+  /* ---- Texto ---- */
+  --ob-text:          #0E1A20;
+  --ob-text-2:        #4A5D67;
+  --ob-text-3:        #72868F;
+  --ob-text-on-accent:#FFFFFF;
+
+  /* ---- Anunciadores de governança (NUNCA sobrescrever por marca) ----
+     Herdados da lógica de cockpit: verde = advisório, âmbar = atenção,
+     vermelho = alerta. Mapeiam 1:1 nos 3 níveis de aprovação. */
+  --ob-advisory:      #2F7D4F;  /* Nível 1 — Automático        */
+  --ob-advisory-bg:   #E4F2EA;
+  --ob-caution:       #A87008;  /* Nível 2 — Aprovação         */
+  --ob-caution-bg:    #FBF0DA;
+  --ob-warning:       #B23A2C;  /* Nível 3 — Obrigatório aprovar */
+  --ob-warning-bg:    #FAE7E4;
+
+  /* ---- Séries de dados (gráficos) ---- */
+  --ob-series-1:      #0B8DA3;
+  --ob-series-2:      #C2703B;
+  --ob-series-3:      #5B6FA8;
+  --ob-series-4:      #6E8C3A;
+
+  /* ---- Tipografia ---- */
+  --ob-font-display:  "Archivo", "Segoe UI", system-ui, sans-serif;
+  --ob-font-body:     "Barlow", "Segoe UI", system-ui, sans-serif;
+  --ob-font-data:     "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --ob-size-display:  clamp(2rem, 4.2vw, 3.25rem);
+  --ob-size-h1:       clamp(1.6rem, 2.6vw, 2.125rem);
+  --ob-size-h2:       1.375rem;
+  --ob-size-h3:       1.0625rem;
+  --ob-size-body:     0.9375rem;
+  --ob-size-sm:       0.8125rem;
+  --ob-size-label:    0.6875rem;  /* uppercase + tracking .09em */
+  --ob-size-metric:   clamp(1.75rem, 3vw, 2.5rem);
+
+  /* ---- Espaçamento (base 4) ---- */
+  --ob-sp-1: 4px;  --ob-sp-2: 8px;  --ob-sp-3: 12px; --ob-sp-4: 16px;
+  --ob-sp-5: 24px; --ob-sp-6: 32px; --ob-sp-7: 48px; --ob-sp-8: 64px;
+
+  /* ---- Raio e elevação ---- */
+  --ob-radius-sm: 4px;   /* chips, badges, inputs   */
+  --ob-radius-md: 8px;   /* cards, painéis          */
+  --ob-radius-lg: 14px;  /* molduras de tela/modal  */
+  --ob-shadow-1: 0 1px 2px rgba(14,26,32,.06), 0 1px 1px rgba(14,26,32,.04);
+  --ob-shadow-2: 0 4px 16px rgba(14,26,32,.10);
+  --ob-shadow-3: 0 18px 48px rgba(14,26,32,.18);
+
+  /* ---- Camada de marca (ÚNICO bloco que muda por cliente) ---- */
+  --ob-accent:        #0B8DA3;
+  --ob-accent-soft:   #DCEEF2;
+  --ob-accent-strong: #076B7D;
+  --ob-client-mark:   var(--ob-accent);
+}
+
+/* ---- Tema escuro: sistema (sem stamp) e stamp explícito ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ob-bg:            #0B1014;
+    --ob-surface:       #121A20;
+    --ob-surface-2:     #18232B;
+    --ob-surface-sunk:  #080D10;
+    --ob-line:          #23323C;
+    --ob-line-strong:   #33474F;
+    --ob-text:          #E4EDF1;
+    --ob-text-2:        #9CB0BA;
+    --ob-text-3:        #6B828E;
+    --ob-text-on-accent:#052A31;
+    --ob-advisory:      #4FB477;  --ob-advisory-bg: #10241A;
+    --ob-caution:       #E2A32B;  --ob-caution-bg:  #2A2114;
+    --ob-warning:       #E05A4B;  --ob-warning-bg:  #2C1613;
+    --ob-series-1:      #35C9DE;
+    --ob-series-2:      #E09257;
+    --ob-series-3:      #8C9EDC;
+    --ob-series-4:      #9CBE5C;
+    --ob-shadow-1: 0 1px 2px rgba(0,0,0,.5);
+    --ob-shadow-2: 0 4px 16px rgba(0,0,0,.45);
+    --ob-shadow-3: 0 18px 48px rgba(0,0,0,.55);
+    --ob-accent:        #35C9DE;
+    --ob-accent-soft:   #0E2A31;
+    --ob-accent-strong: #7FE2F0;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ob-bg:            #0B1014;
+  --ob-surface:       #121A20;
+  --ob-surface-2:     #18232B;
+  --ob-surface-sunk:  #080D10;
+  --ob-line:          #23323C;
+  --ob-line-strong:   #33474F;
+  --ob-text:          #E4EDF1;
+  --ob-text-2:        #9CB0BA;
+  --ob-text-3:        #6B828E;
+  --ob-text-on-accent:#052A31;
+  --ob-advisory:      #4FB477;  --ob-advisory-bg: #10241A;
+  --ob-caution:       #E2A32B;  --ob-caution-bg:  #2A2114;
+  --ob-warning:       #E05A4B;  --ob-warning-bg:  #2C1613;
+  --ob-series-1:      #35C9DE;
+  --ob-series-2:      #E09257;
+  --ob-series-3:      #8C9EDC;
+  --ob-series-4:      #9CBE5C;
+  --ob-shadow-1: 0 1px 2px rgba(0,0,0,.5);
+  --ob-shadow-2: 0 4px 16px rgba(0,0,0,.45);
+  --ob-shadow-3: 0 18px 48px rgba(0,0,0,.55);
+  --ob-accent:        #35C9DE;
+  --ob-accent-soft:   #0E2A31;
+  --ob-accent-strong: #7FE2F0;
+}

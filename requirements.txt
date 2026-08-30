@@ -1,0 +1,8 @@
+# Cópia de app/requirements.txt na raiz — o builder @vercel/python só descobre
+# requirements.txt na raiz do projeto ou ao lado do entrypoint (api/index.py).
+# Ao mudar dependências, atualize os dois arquivos.
+fastapi>=0.115
+uvicorn[standard]>=0.32
+google-genai>=0.3
+python-dotenv>=1.0
+pyyaml>=6.0
