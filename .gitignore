@@ -33,3 +33,5 @@ data/action_log.jsonl
 # Arquivos temporários de editor
 *.swp
 *.swo
+
+.env*
